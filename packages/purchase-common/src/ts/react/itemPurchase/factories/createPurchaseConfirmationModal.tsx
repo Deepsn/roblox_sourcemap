@@ -127,7 +127,6 @@ export default function createPurchaseConfirmationModal({
 		}
 		const body = (
 			<div
-				className="modal-message"
 				dangerouslySetInnerHTML={{
 					__html: `${translate(messagePromptResource, assetInfo)} ${
 						itemDelayed ? translate(resources.itemGrantDelayMessage) : ""

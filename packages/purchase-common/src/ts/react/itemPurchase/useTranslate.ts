@@ -54,6 +54,8 @@ const PURCHASING_NAMESPACES: readonly Namespace[] = [
 	"IAPExperience.PurchaseError",
 	// Offer expiration badge (`Label.EndsDate`); last so it does not steal other keys.
 	"Feature.Catalog",
+	// Upsell Personalized recommendations menu (`Action.ContentPersonalization`); last for the same reason.
+	"Feature.BuyRobux",
 ].map(asNamespace);
 
 const ITEM_NAMESPACES: readonly Namespace[] = [
@@ -96,6 +98,7 @@ export const usePurchasingTranslate = (): PurchaseTranslate =>
 		useTranslations(asNamespace("Feature.NotApproved")),
 		useTranslations(asNamespace("IAPExperience.PurchaseError")),
 		useTranslations(asNamespace("Feature.Catalog")),
+		useTranslations(asNamespace("Feature.BuyRobux")),
 	]);
 
 /** `.NET`-path `translate` for `translation.config.itemResources`. Requires a provider ancestor. */

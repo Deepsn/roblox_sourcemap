@@ -38,7 +38,7 @@ export default function createTransactionFailureModal(): [
 			};
 		}, []);
 
-		const body = <div className="modal-message">{message}</div>;
+		const body = <div>{message}</div>;
 		return (
 			<FoundationPurchaseModal
 				open={open}

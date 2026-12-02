@@ -597,6 +597,9 @@ Roblox.LangDynamic["Feature.NotApproved"] = {
 	"Description.WalletInformation":
 		"You can access your Wallet from the top-right menu.",
 	"Label.MyWallet": "My Wallet",
+	"Label.AbuseType.IPViolation.NoteV2":
+		"Your content has been removed due to a copyright takedown notice. Please see more information in your Roblox or verified email inbox, including how to submit an appeal.",
+	"Label.Sublabel.UnsafeChatBehavior": "Unsafe Chat Behavior",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

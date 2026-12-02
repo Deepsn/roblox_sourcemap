@@ -48,7 +48,6 @@ export default function createPriceChangedModal(): [
 		const body = (
 			<React.Fragment>
 				<div
-					className="modal-message"
 					dangerouslySetInnerHTML={{
 						__html: translate(resources.priceChangedMessage, {
 							robuxBefore: renderToString(

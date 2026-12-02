@@ -7,6 +7,7 @@ import {
 	userId,
 } from "@rbx/core-scripts/meta/user";
 import { EnvironmentUrls } from "@rbx/environment-urls";
+import { TIMED_OPTION_PURCHASES_ENABLED } from "@rbx/www-common/timed-option-purchases";
 import { TDiscountInformation } from "../../itemDetailsHydrationService/constants/itemDetailsHydrationConstants";
 import {
 	TCartState,
@@ -63,7 +64,10 @@ export function processTimedOptionsForCart(
 	itemPrice: number,
 	permanentPriceDiscountInformation?: TDiscountInformation,
 ): TTimedOption[] | undefined {
+	// While rental purchases are disabled, don't persist or display a duration list.
+	// Permanent buys use the item price instead.
 	if (
+		!TIMED_OPTION_PURCHASES_ENABLED ||
 		timedOptions === undefined ||
 		timedOptions === null ||
 		timedOptions.length === 0
@@ -125,6 +129,7 @@ export function getItemPrice(
 	// offer that duration; otherwise fall back to the base price computed above
 	// (the permanent/lowest price) instead of trusting the stale persisted price.
 	if (
+		TIMED_OPTION_PURCHASES_ENABLED &&
 		timedOptions &&
 		timedOptions.length > 0 &&
 		itemDetail.timedOptions?.length
@@ -266,7 +271,11 @@ export function calculateOriginalPrice(
 		const selectedTimedOption = item.timedOptions?.find(
 			(option) => option.selected,
 		);
-		if (selectedTimedOption && itemDetail.timedOptions) {
+		if (
+			TIMED_OPTION_PURCHASES_ENABLED &&
+			selectedTimedOption &&
+			itemDetail.timedOptions
+		) {
 			const matchingTimedOption = itemDetail.timedOptions.find(
 				(opt: TTimedOption) => opt.days === selectedTimedOption.days,
 			);

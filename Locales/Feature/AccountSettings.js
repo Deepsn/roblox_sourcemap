@@ -2827,7 +2827,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 		"Personalize results when you search for avatars or avatar items.",
 	"Label.PersonalizedRecommendationsGameRecs": "Game recommendations",
 	"Description.PersonalizedRecommendationsGameRecs":
-		"Personalize game recommendations on the homepage and game details pages.",
+		"Personalize game recommendations on the homepage, search page, and game details pages.",
 	"Label.PersonalizedRecommendationsPeopleYouMayKnow": "People You May Know",
 	"Description.PersonalizedRecommendationsPeopleYouMayKnow":
 		"Personalize suggestions for people you may know on the homepage, Add friends page and profile.",
@@ -2900,7 +2900,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"Description.ParentSide.PersonalizedRecsAvatarSearch":
 		"Personalize results when your child searches for avatars or avatar items.",
 	"Description.ParentSide.PersonalizedRecsGameRecs":
-		"Personalize game recommendations on your child’s homepage and game details pages.",
+		"Personalize game recommendations on your child’s homepage, search page, and game details pages.",
 	"Description.ParentSide.PersonalizedRecsPeopleYouMayKnow":
 		"Personalize suggestions for people your child may know on the homepage, Add friends page and profile.",
 	"Description.ParentSide.PersonalizedRecsMoments":
@@ -2935,6 +2935,8 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 		"Create a parent account to receive notifications about your child’s spending.",
 	"Description.UpdateChildSettingParentFacingNoValue":
 		"Update {settingName} on your child’s account",
+	"ScopeType.ExtendedServices": "your Extended Services billing",
+	"ScopeType.UniverseLocalization": "your experience localization",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

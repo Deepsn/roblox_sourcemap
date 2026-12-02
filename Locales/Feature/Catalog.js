@@ -15,7 +15,7 @@ Roblox.LangDynamic["Feature.Catalog"] = {
 	"Label.FeaturedItemsOnRoblox":
 		"Featured Items on {spanStart}{roblox}{spanEnd}",
 	"Label.CategoryAttributes": "Attributes",
-	"Label.CategoryType": "Type",
+	"Label.CategoryType": "Category",
 	"Label.AllGenres": "All Genres",
 	"Label.Card.Remaining": "Remaining:",
 	"Label.SearchField": "Search",
@@ -129,6 +129,7 @@ Roblox.LangDynamic["Feature.Catalog"] = {
 	LabelAllTime: "All Time",
 	LabelPastWeek: "Past Week",
 	LabelPastDay: "Past Day",
+	LabelOffSale: "Offsale",
 	LabelNoResellers: "No Resellers",
 	"Label.Xbox": "Xbox",
 	"Label.Amazon": "Amazon",
@@ -533,7 +534,7 @@ Roblox.LangDynamic["Feature.Catalog"] = {
 	"Label.Adjustable": "Adjustable",
 	"Label.TimedOptionDaysTimerStarts": "{days} days (Timer starts when you buy)",
 	"Message.PriceCouldBeDifferent":
-		"Item type determines an item's pricing rules",
+		"Item category determines an item's pricing rules",
 	"Action.UpdateInCart": "Update in cart",
 	"Action.Replace": "Replace",
 	"Title.Makeup.MakeupMax6LayersPromptTitle": "Replace bottom layer?",
