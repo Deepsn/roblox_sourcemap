@@ -62,7 +62,6 @@ export const observabilityRegistry = {
 				"UnsupportedPlatform",
 				"UnexpectedPurchaseRedirectCall",
 				"PurchaseRedirectUrlEmpty",
-				"QuickPayUpsell",
 				"IosPurchaseRestartAlertShown",
 				{
 					name: "NativePurchaseUiShownTime",
@@ -236,6 +235,7 @@ export const observabilityRegistry = {
 					dimensions: ["stripeErrorCode"],
 				},
 				"QuickPayPreparePaymentNoPaymentProfile",
+				"QuickPayPreparePaymentMissingSession",
 				"QuickPayStripeException",
 				"QuickPayPercentStringException",
 			],
@@ -310,6 +310,13 @@ export const observabilityRegistry = {
 				"LoginRedirectExperimentFetchFailed",
 				"LoginRedirectLayerExposureError",
 			],
+		},
+		routingExposure: {
+			counters: [
+				"RoutingBackupExposureAttempted",
+				{ name: "RoutingBackupAssignment", dimensions: ["assignment"] },
+			],
+			errors: ["RoutingBackupExposureFailed"],
 		},
 		earlyClick: {
 			// Every tap the inline capture script (modules/earlyClick/utils/capture.ts) held is counted as `held`

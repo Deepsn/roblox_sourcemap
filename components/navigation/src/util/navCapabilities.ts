@@ -53,6 +53,7 @@ export type NavCapabilities = {
 	sendUserPurchaseFlowEvent: (params: SendUserPurchaseFlowEventParams) => void;
 	toNavHref: (url: string) => string;
 	isTopNavDownloadEnabled: () => Promise<boolean>;
+	isMyLibraryNavEnabled: () => Promise<boolean>;
 	getIntAuthCompliancePolicy: () => Promise<TIntAuthComplianceResponse>;
 	useIsAccountSwitcherAvailableForBrowser: () => [boolean, boolean];
 	getStoredAccountSwitcherBlob: () => string;

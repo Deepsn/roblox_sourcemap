@@ -9,6 +9,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@rbx/foundation-ui";
+import useNumberLocale from "../hooks/useNumberLocale";
 import { useUnreadNotificationCountState } from "../hooks/useUnreadNotificationCount";
 import { useClearUnreadOnOpen } from "../hooks/useClearUnreadOnOpen";
 import ReactNotificationBell from "./ReactNotificationBell";
@@ -23,6 +24,7 @@ export default function NotificationStreamPopover({
 	containerRef: RefObject<HTMLLIElement | null>;
 }) {
 	const t = useTranslations("CommonUI.Features");
+	const numberLocale = useNumberLocale();
 
 	const { unreadCount, ctaFetchedAt } = useUnreadNotificationCountState();
 	const StreamContent = useNavCapability("NotificationStreamShell");
@@ -58,7 +60,7 @@ export default function NotificationStreamPopover({
 		}
 	}, [StreamContent, clearUnreadOnOpen, unreadCount]);
 
-	const formattedCount = formatNumber(unreadCount);
+	const formattedCount = formatNumber(unreadCount, numberLocale);
 	const ariaLabel =
 		unreadCount > 0
 			? t.has("Label.sNotificationsCount")

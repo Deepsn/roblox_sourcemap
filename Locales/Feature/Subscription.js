@@ -160,6 +160,9 @@ Roblox.LangDynamic["Feature.Subscription"] = {
 	"Label.Subscriptions.PerSixMonths": "/6 months",
 	"Email.EveryNMonthsLabel": "every {monthCount} months",
 	"Email.PriceEveryNMonthsLabel": "{purchasePrice} every {monthCount} months",
+	"Label.Subscription": "Subscription",
+	"Label.Status": "Status",
+	"Label.NotSubscribed": "Not subscribed",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

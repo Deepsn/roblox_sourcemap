@@ -17,8 +17,9 @@ import {
 	VIEW_NAME,
 	type ViewMessage,
 } from "@rbx/payments/payments-flow-analytics";
-import { sendUserPurchaseFlowEvent } from "../../util/purchaseFlowUtil";
 import { PriceTag } from "@rbx/payments/priceTag";
+import { sendUserPurchaseFlowEvent } from "../../util/purchaseFlowUtil";
+import useNumberLocale from "../../hooks/useNumberLocale";
 // Keep legacy payment pages styled while they still rely on Navigation's CSS.
 import "@rbx/price-tag/legacy.css";
 
@@ -57,6 +58,7 @@ export default function RobuxMenu({
 	onBuyRobuxExternalClick: () => void;
 }) {
 	const toNavHref = useNavHref();
+	const numberLocale = useNumberLocale();
 	const tAlerts = useTranslations("Common.AlertsAndOptions");
 	const tFeatures = useTranslations("CommonUI.Features");
 	const tRedeem = useTranslations("Purchasing.RedeemGameCard");
@@ -64,7 +66,7 @@ export default function RobuxMenu({
 
 	const robuxAmountValue = robuxError
 		? layoutConstants.robuxOnEconomySystemOutage
-		: formatNumber(robuxAmount);
+		: formatNumber(robuxAmount, numberLocale);
 
 	const sendViewMessageEvent = (viewMessage: ViewMessage) => {
 		sendUserPurchaseFlowEvent({

@@ -3,14 +3,12 @@ import {
 	BuyRobuxPageData,
 	CollectibleItemMetadata,
 	EnhancedBuyRobuxPageData,
-	Product,
 	Section,
 } from "../types/buyRobuxPageData";
 
 type EnhancedBuyRobuxPageDataParams = {
 	buyRobuxPageData: BuyRobuxPageData;
 	isSubscriber: boolean;
-	urlProductId?: string;
 };
 
 const getBonusItemData = (sections: Section[]) => {
@@ -77,33 +75,14 @@ const getCollectibleBonusItemMetadata = (
 	return bonusItem.collectibleItemMetadata;
 };
 
-const splitProductIdsAndUpsellProduct = (
-	sections: Section[],
-	productIdParam?: string,
-): [string[], Product | undefined] => {
-	return sections.reduce<[string[], Product | undefined]>(
-		([products, upsell], section) => {
-			let currentUpsell = upsell;
-			const ids = section.products?.map((product) => {
-				if (product.productId === productIdParam) {
-					currentUpsell = product;
-				}
-
-				return product.productId;
-			});
-
-			return ids
-				? [[...products, ...ids], currentUpsell]
-				: [products, currentUpsell];
-		},
-		[[], undefined],
+const getProductIds = (sections: Section[]): string[] =>
+	sections.flatMap(
+		(section) => section.products?.map((product) => product.productId) ?? [],
 	);
-};
 
 export const getEnhancedBuyRobuxPageData = ({
 	buyRobuxPageData,
 	isSubscriber,
-	urlProductId,
 }: EnhancedBuyRobuxPageDataParams): EnhancedBuyRobuxPageData => {
 	const bonusItemData = getBonusItemData(buyRobuxPageData.sections);
 	const limitedTimeBonusItem: LimitedTimeBonusItemFields =
@@ -111,10 +90,7 @@ export const getEnhancedBuyRobuxPageData = ({
 	const collectibleBonusItemMetadata: CollectibleItemMetadata | undefined =
 		getCollectibleBonusItemMetadata(buyRobuxPageData.sections);
 
-	const [productIds, upsellProduct] = splitProductIdsAndUpsellProduct(
-		buyRobuxPageData.sections,
-		urlProductId,
-	);
+	const productIds = getProductIds(buyRobuxPageData.sections);
 
 	const giftingUrl =
 		buyRobuxPageData.sections.find(({ robuxGift }) => robuxGift?.giftingUrl)
@@ -158,7 +134,6 @@ export const getEnhancedBuyRobuxPageData = ({
 		productIds,
 		sectionNames,
 		subscriptionProductIds,
-		upsellProduct,
 		collectibleBonusItemMetadata,
 		productBadgeSlotCount,
 		atLeastOneProductHasBonusAmount,

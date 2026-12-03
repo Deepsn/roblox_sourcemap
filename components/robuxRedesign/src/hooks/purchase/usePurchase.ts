@@ -15,6 +15,7 @@ import { BuyRobuxPageContext } from "../../contexts/BuyRobuxPageContext";
 import { ModalContext } from "../../contexts/ModalContext";
 import {
 	BuyRobuxPageSectionType,
+	HandlePurchaseOptions,
 	PurchaseContextProps,
 } from "../../contexts/PurchaseContext";
 import { SamsungPaymentMethods } from "../samsungPaymentMethods/useSamsungPaymentMethods";
@@ -22,11 +23,11 @@ import { loginRedirectService } from "../../services/loginRedirectService";
 import { trackRedirectClickTime } from "../../utils/trackRedirectClickTime";
 import { stampRedirectStartTsOnClick } from "../../utils/stampRedirectStartTs";
 import { startNativePurchaseHandoffWatch } from "../../utils/nativePurchaseHandoff";
+import type { PurchaseStepOutcome } from "../../types/purchaseStepOutcome";
 
 export function usePurchase(
 	{
 		isQuickPay,
-		paymentProfiles,
 		markRedirectHandled: markQuickPayRedirectHandled,
 		preparePaymentForQuickPay,
 		shouldRedirectToPurchase: shouldRedirectToPurchaseForQuickPay,
@@ -38,7 +39,6 @@ export function usePurchase(
 ): PurchaseContextProps {
 	const {
 		getPurchaseUrl,
-		upsellProduct,
 		redirect,
 		shouldShowFirstTimePurchaseConsent,
 		deviceMeta,
@@ -46,7 +46,6 @@ export function usePurchase(
 	const isNativePurchasePlatform = getIsNativePurchasePlatform(deviceMeta);
 	const isWebCheckoutPlatform = getIsWebCheckoutPlatform(deviceMeta);
 	const {
-		quickPay: { openModal: openQuickPayModal },
 		samsungPaymentMethods: { openModal: openSamsungPaymentMethodsModal },
 		redirectError: { openModal: openRedirectErrorModal },
 		firstTimePurchaseConsent: { openModal: openFirstTimePurchaseConsentModal },
@@ -72,34 +71,39 @@ export function usePurchase(
 	}>();
 
 	const purchaseProductPostPurchaseWarning = useCallback(
-		(product: Product, isSub: boolean, url: string) => {
+		(product: Product, isSub: boolean, url: string): PurchaseStepOutcome => {
 			if (window === undefined) {
-				return;
+				return { kind: "failed", reason: "noWindow" };
 			}
 
 			if (isWebCheckoutPlatform) {
 				trackCounter("DesktopPurchaseRedirect");
 				window.location.href = url;
-				return;
+				return { kind: "handedOff", to: "webCheckout" };
 			}
 
 			if (!isNativePurchasePlatform) {
 				trackCounter("UnsupportedPlatform");
-				return;
+				return { kind: "failed", reason: "unsupportedPlatform" };
 			}
 
 			startNativePurchaseHandoffWatch(deviceMeta, isSub, product.productId);
 			trackCounter("MobilePurchaseRedirect");
 			window.location.href = url;
+			return { kind: "handedOff", to: "nativeStore" };
 		},
 		[deviceMeta, isNativePurchasePlatform, isWebCheckoutPlatform],
 	);
 
 	const purchaseProductPostVerificationUpsell = useCallback(
-		async (product: Product, isBonus: boolean, isSub: boolean, url: string) => {
+		async (
+			product: Product,
+			isBonus: boolean,
+			isSub: boolean,
+			url: string,
+		): Promise<PurchaseStepOutcome> => {
 			if (isQuickPay && !isSub) {
-				await preparePaymentForQuickPay(product, isBonus, isSub);
-				return;
+				return preparePaymentForQuickPay(product, isBonus, isSub);
 			}
 
 			const isStopped = await isStoppedByPurchaseWarning(
@@ -110,10 +114,10 @@ export function usePurchase(
 			);
 			if (isStopped) {
 				trackCounter("StoppedPurchaseWarning", { action: "PurchaseFlow" });
-				return;
+				return { kind: "modal", modal: "purchaseWarning" };
 			}
 
-			purchaseProductPostPurchaseWarning(product, isSub, url);
+			return purchaseProductPostPurchaseWarning(product, isSub, url);
 		},
 		[
 			isQuickPay,
@@ -129,7 +133,7 @@ export function usePurchase(
 			isSub: boolean,
 			isBonus: boolean,
 			sectionType?: BuyRobuxPageSectionType,
-		): Promise<void> => {
+		): Promise<PurchaseStepOutcome> => {
 			trackCounter("StartPurchase", {
 				isQuickPay: isQuickPay ? "true" : "false",
 			});
@@ -137,13 +141,18 @@ export function usePurchase(
 			const url = getPurchaseUrl(product, isSub);
 			setPurchaseUrl(url);
 
-			const isEligible = await isUserEligibleForPurchase();
-			if (!isEligible) {
+			const eligibility = await isUserEligibleForPurchase();
+			if (!eligibility.isEligible) {
 				trackCounter("IneligiblePurchase");
-				return;
+				return eligibility.outcome;
 			}
 
-			await purchaseProductPostVerificationUpsell(product, isBonus, isSub, url);
+			return purchaseProductPostVerificationUpsell(
+				product,
+				isBonus,
+				isSub,
+				url,
+			);
 		},
 		[
 			isQuickPay,
@@ -154,41 +163,45 @@ export function usePurchase(
 		],
 	);
 
-	const purchaseRedirectProduct: PurchaseContextProps["purchaseProduct"] =
-		useCallback(
-			({ product, event, isSubscription }) => {
-				trackRedirectClickTime();
-				if (!redirect) {
-					event.preventDefault();
-					trackCounter("UnexpectedPurchaseRedirectCall");
-					return;
-				}
+	const purchaseRedirectProduct = useCallback(
+		({
+			product,
+			event,
+			isSubscription,
+		}: HandlePurchaseOptions): PurchaseStepOutcome => {
+			trackRedirectClickTime();
+			if (!redirect) {
+				event.preventDefault();
+				trackCounter("UnexpectedPurchaseRedirectCall");
+				return { kind: "failed", reason: "missingRedirect" };
+			}
 
-				if (redirect.url === "") {
-					event.preventDefault();
-					trackCounter("PurchaseRedirectUrlEmpty");
-					redirect.refreshAuthTicket();
-					openRedirectErrorModal();
-					return;
-				}
-
-				stampRedirectStartTsOnClick(event);
-
-				const loginRedirectVersion = redirect.isInExperiment
-					? redirect.url.includes("/v2")
-						? "v2"
-						: "v1"
-					: undefined;
-				trackRedirectClick({
-					isSubscriptionRedirect: isSubscription,
-					loginRedirectVersion,
-					product,
-				});
-
+			if (redirect.url === "") {
+				event.preventDefault();
+				trackCounter("PurchaseRedirectUrlEmpty");
 				redirect.refreshAuthTicket();
-			},
-			[redirect, trackRedirectClick, openRedirectErrorModal],
-		);
+				openRedirectErrorModal();
+				return { kind: "modal", modal: "redirectError" };
+			}
+
+			stampRedirectStartTsOnClick(event);
+
+			const loginRedirectVersion = redirect.isInExperiment
+				? redirect.url.includes("/v2")
+					? "v2"
+					: "v1"
+				: undefined;
+			trackRedirectClick({
+				isSubscriptionRedirect: isSubscription,
+				loginRedirectVersion,
+				product,
+			});
+
+			redirect.refreshAuthTicket();
+			return { kind: "handedOff", to: "redirectLink" };
+		},
+		[redirect, trackRedirectClick, openRedirectErrorModal],
+	);
 
 	type bool = boolean;
 
@@ -198,7 +211,7 @@ export function usePurchase(
 			isSub: bool = false,
 			isBonus: bool = false,
 			sectionType?: BuyRobuxPageSectionType,
-		): Promise<void> => {
+		): Promise<PurchaseStepOutcome> => {
 			setSelectedProduct(product);
 			setProductSectionType(sectionType);
 			setIsSubscriptionProduct(isSub);
@@ -206,10 +219,10 @@ export function usePurchase(
 
 			if (deviceMeta.isSamsungGalaxyStoreApp) {
 				openSamsungPaymentMethodsModal(product, isSub, isBonus);
-				return;
+				return { kind: "modal", modal: "samsungPaymentMethods" };
 			}
 
-			await purchaseProductPostSamsung(product, isSub, isBonus, sectionType);
+			return purchaseProductPostSamsung(product, isSub, isBonus, sectionType);
 		},
 		[
 			deviceMeta.isSamsungGalaxyStoreApp,
@@ -337,28 +350,6 @@ export function usePurchase(
 		isBonusProduct,
 		productSectionType,
 		markSamsungRedirectHandled,
-	]);
-
-	useEffect(() => {
-		if (
-			!isQuickPay ||
-			!deviceMeta.isUniversalApp ||
-			!upsellProduct ||
-			!paymentProfiles.length
-		) {
-			return;
-		}
-
-		trackCounter("QuickPayUpsell");
-		openQuickPayModal(upsellProduct);
-		void purchaseNonRedirectProduct(upsellProduct);
-	}, [
-		deviceMeta.isUniversalApp,
-		isQuickPay,
-		upsellProduct,
-		paymentProfiles,
-		openQuickPayModal,
-		purchaseNonRedirectProduct,
 	]);
 
 	return useMemo(

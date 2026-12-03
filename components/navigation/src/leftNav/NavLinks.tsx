@@ -29,6 +29,7 @@ import {
 	type PlusNavEntries,
 	useNavCapability,
 } from "../util/navCapabilities";
+import { useMyLibraryNavEnabled } from "../util/myLibraryNav";
 import { useNavLocation } from "../util/navLocation";
 import { useNavHref } from "../util/navHref";
 import {
@@ -38,7 +39,7 @@ import {
 	interactable,
 	navItemClasses,
 } from "./navItemStyles";
-import theGreatBuildImage from "../images/The Great Build.webp";
+import plusDays from "../images/plus_days.webp";
 
 const noPlusNavEntries: PlusNavEntries = {
 	isPlusSubscriber: false,
@@ -201,6 +202,31 @@ const CommunitiesNavItem = ({ currentPath }: { currentPath: string }) => {
 	);
 };
 
+const MyLibraryNavItem = ({
+	id,
+	currentPath,
+}: {
+	id: number;
+	currentPath: string;
+}) => {
+	const t = useTranslations("CommonUI.Features");
+	const isEnabled = useMyLibraryNavEnabled(id);
+	if (!isEnabled) {
+		return null;
+	}
+	const ownFavoritesPath = new RegExp(
+		`^\\/([a-z]{2}\\/)?users\\/${id}\\/favorites(\\/|$)`,
+	);
+	return (
+		<NavItem
+			path={`/users/${id}/favorites`}
+			isCurrentPath={ownFavoritesPath.test(currentPath)}
+			icon="icon-regular-bookmark"
+			text={t("Label.MyLibrary")}
+		/>
+	);
+};
+
 const ShopNavItem = () => {
 	const tFeatures = useTranslations("CommonUI.Features");
 	const tShop = useTranslations("Feature.ShopDialog");
@@ -303,8 +329,8 @@ export const EventNavItem = () => {
 		<li key={url}>
 			<a href={url} className="flex">
 				<img
-					src={assetUrl(theGreatBuildImage)}
-					alt="The Great Build"
+					src={assetUrl(plusDays)}
+					alt="Plus Days is here"
 					className="width-full radius-medium"
 				/>
 			</a>
@@ -449,6 +475,7 @@ export default function LeftNavigation({ user }: { user: AuthenticatedUser }) {
 					icon="icon-regular-backpack"
 					text={t("Label.sInventory")}
 				/>
+				<MyLibraryNavItem id={id} currentPath={currentPath} />
 				<NavItem
 					path="/trades"
 					isCurrentPath={/^\/([a-z]{2}\/)?trades(\/|$)/.test(currentPath)}

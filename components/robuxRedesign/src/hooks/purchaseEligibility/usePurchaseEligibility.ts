@@ -21,6 +21,15 @@ import {
 	getIsNativePurchasePlatform,
 	getIsWebCheckoutPlatform,
 } from "../../utils/platform";
+import type { PurchaseStepOutcome } from "../../types/purchaseStepOutcome";
+
+/** Whether the user may buy, and if not, what the check did instead. */
+export type PurchaseEligibility =
+	| { isEligible: true }
+	| {
+			isEligible: false;
+			outcome: Extract<PurchaseStepOutcome, { kind: "failed" | "modal" }>;
+	  };
 
 function getViolationLabel(violation: UserPurchaseSettingFailureReason) {
 	switch (violation) {
@@ -56,7 +65,7 @@ function getViolationLabel(violation: UserPurchaseSettingFailureReason) {
 }
 
 export function usePurchaseEligibility(): {
-	isUserEligibleForPurchase: () => Promise<boolean>;
+	isUserEligibleForPurchase: () => Promise<PurchaseEligibility>;
 } {
 	const { toastService } = useToast();
 	const {
@@ -141,115 +150,136 @@ export function usePurchaseEligibility(): {
 			}
 		}, []);
 
-	const isUserEligibleForPurchase = useCallback(async (): Promise<boolean> => {
-		// Only IOS/Android/UWP webview (native purchase) needs to respect this setting.
-		// If on Desktop (web or UA), or not in app, we ignore this vpc setting for this page.
-		// Desktop and not in app will be blocked at **payment method selection page**.
-		if (isWebCheckoutPlatform || !isNativePurchasePlatform) {
-			return true;
-		}
+	const isUserEligibleForPurchase =
+		useCallback(async (): Promise<PurchaseEligibility> => {
+			// Only IOS/Android/UWP webview (native purchase) needs to respect this setting.
+			// If on Desktop (web or UA), or not in app, we ignore this vpc setting for this page.
+			// Desktop and not in app will be blocked at **payment method selection page**.
+			if (isWebCheckoutPlatform || !isNativePurchasePlatform) {
+				return { isEligible: true };
+			}
 
-		const userPurchaseSetting = await checkUserPurchaseSetting();
-		if (!userPurchaseSetting) {
-			trackCounter("PurchaseEligibilityFailedToFetch");
+			const userPurchaseSetting = await checkUserPurchaseSetting();
+			if (!userPurchaseSetting) {
+				trackCounter("PurchaseEligibilityFailedToFetch");
+				toastService.warning(translatePremium("Heading.GeneralError"));
+				return {
+					isEligible: false,
+					outcome: { kind: "failed", reason: "eligibilityCheckFailed" },
+				};
+			}
+
+			if (userPurchaseSetting.expirationTimeInMinutes) {
+				trackEconomicRestrictionErrorShown();
+
+				const timeoutInHours = Math.ceil(
+					userPurchaseSetting.expirationTimeInMinutes / 60,
+				);
+				const violationTranslationKey = getViolationLabel(
+					userPurchaseSetting.failureReason,
+				);
+				const violation = translateNotApproved.has(violationTranslationKey)
+					? translateNotApproved(violationTranslationKey)
+					: "";
+				toastService.warning(
+					timeoutInHours > 24
+						? translatePurchaseError("Text.EconomicRestrictionsDays", {
+								day: Math.ceil(timeoutInHours / 24),
+								violation,
+							})
+						: translatePurchaseError("Text.EconomicRestrictionsHours", {
+								hour: timeoutInHours,
+								violation,
+							}),
+				);
+				trackCounter("EconomicRestrictionModalShown");
+				return {
+					isEligible: false,
+					outcome: { kind: "failed", reason: "economicRestriction" },
+				};
+			}
+
+			if (userPurchaseSetting.isEligible) {
+				return { isEligible: true };
+			}
+
+			const parentalConsentRequiredForSettingUpdate =
+				await fetchParentalConsentRequiredForSettingUpdate();
+			const purchasingDisabledBySelf = await fetchPurchasingDisabledBySelf();
+
+			if (
+				vpcOptimizationEnabled &&
+				!parentalConsentRequiredForSettingUpdate &&
+				!purchasingDisabledBySelf &&
+				userPurchaseSetting.failureReason ===
+					UserPurchaseSettingFailureReason.PurchaseNotEnabled
+			) {
+				trackCounter("AccessManagementUpsellModalShown");
+				// The purchase can't continue whatever the user does in the upsell, so don't wait for it.
+				// eslint-disable-next-line @rbx/promises/prefer-query-mutation -- opens the upsell UI; it catches and tracks its own result
+				void startAccessManagementUpsellFlow();
+				return {
+					isEligible: false,
+					outcome: { kind: "modal", modal: "accessManagementUpsell" },
+				};
+			}
+
+			if (
+				vpcOptimizationEnabled &&
+				purchasingDisabledBySelf &&
+				userPurchaseSetting.failureReason ===
+					UserPurchaseSettingFailureReason.PurchaseNotEnabled
+			) {
+				trackCounter("PurchaseDisabledModalShownDisabledBySelf");
+				openPurchaseDisabledModal(
+					vpcOptimizationEnabled,
+					purchasingDisabledBySelf,
+				);
+				return {
+					isEligible: false,
+					outcome: { kind: "modal", modal: "purchaseDisabled" },
+				};
+			}
+
+			if (
+				parentalConsentRequiredForSettingUpdate ||
+				userPurchaseSetting.failureReason ===
+					UserPurchaseSettingFailureReason.PurchaseNotEnabled
+			) {
+				trackCounter("PurchaseDisabledModalShownParentalConsent");
+				openPurchaseDisabledModal(
+					Boolean(vpcOptimizationEnabled),
+					purchasingDisabledBySelf,
+				);
+				return {
+					isEligible: false,
+					outcome: { kind: "modal", modal: "purchaseDisabled" },
+				};
+			}
+
+			// If this is reached, this means the user is generically ineligible
+			trackCounter("PurchaseEligibility", {
+				failureReason: userPurchaseSetting.failureReason,
+			});
 			toastService.warning(translatePremium("Heading.GeneralError"));
-			return false;
-		}
-
-		if (userPurchaseSetting.expirationTimeInMinutes) {
-			trackEconomicRestrictionErrorShown();
-
-			const timeoutInHours = Math.ceil(
-				userPurchaseSetting.expirationTimeInMinutes / 60,
-			);
-			const violationTranslationKey = getViolationLabel(
-				userPurchaseSetting.failureReason,
-			);
-			const violation = translateNotApproved.has(violationTranslationKey)
-				? translateNotApproved(violationTranslationKey)
-				: "";
-			toastService.warning(
-				timeoutInHours > 24
-					? translatePurchaseError("Text.EconomicRestrictionsDays", {
-							day: Math.ceil(timeoutInHours / 24),
-							violation,
-						})
-					: translatePurchaseError("Text.EconomicRestrictionsHours", {
-							hour: timeoutInHours,
-							violation,
-						}),
-			);
-			trackCounter("EconomicRestrictionModalShown");
-			return false;
-		}
-
-		if (userPurchaseSetting.isEligible) {
-			return true;
-		}
-
-		const parentalConsentRequiredForSettingUpdate =
-			await fetchParentalConsentRequiredForSettingUpdate();
-		const purchasingDisabledBySelf = await fetchPurchasingDisabledBySelf();
-
-		if (
-			vpcOptimizationEnabled &&
-			!parentalConsentRequiredForSettingUpdate &&
-			!purchasingDisabledBySelf &&
-			userPurchaseSetting.failureReason ===
-				UserPurchaseSettingFailureReason.PurchaseNotEnabled
-		) {
-			trackCounter("AccessManagementUpsellModalShown");
-			await startAccessManagementUpsellFlow();
-			return false;
-		}
-
-		if (
-			vpcOptimizationEnabled &&
-			purchasingDisabledBySelf &&
-			userPurchaseSetting.failureReason ===
-				UserPurchaseSettingFailureReason.PurchaseNotEnabled
-		) {
-			trackCounter("PurchaseDisabledModalShownDisabledBySelf");
-			openPurchaseDisabledModal(
-				vpcOptimizationEnabled,
-				purchasingDisabledBySelf,
-			);
-			return false;
-		}
-
-		if (
-			parentalConsentRequiredForSettingUpdate ||
-			userPurchaseSetting.failureReason ===
-				UserPurchaseSettingFailureReason.PurchaseNotEnabled
-		) {
-			trackCounter("PurchaseDisabledModalShownParentalConsent");
-			openPurchaseDisabledModal(
-				Boolean(vpcOptimizationEnabled),
-				purchasingDisabledBySelf,
-			);
-			return false;
-		}
-
-		// If this is reached, this means the user is generically ineligible
-		trackCounter("PurchaseEligibility", {
-			failureReason: userPurchaseSetting.failureReason,
-		});
-		toastService.warning(translatePremium("Heading.GeneralError"));
-		return false;
-	}, [
-		trackEconomicRestrictionErrorShown,
-		toastService,
-		translatePremium,
-		translateNotApproved,
-		translatePurchaseError,
-		fetchParentalConsentRequiredForSettingUpdate,
-		fetchPurchasingDisabledBySelf,
-		vpcOptimizationEnabled,
-		startAccessManagementUpsellFlow,
-		openPurchaseDisabledModal,
-		isNativePurchasePlatform,
-		isWebCheckoutPlatform,
-	]);
+			return {
+				isEligible: false,
+				outcome: { kind: "failed", reason: "ineligible" },
+			};
+		}, [
+			trackEconomicRestrictionErrorShown,
+			toastService,
+			translatePremium,
+			translateNotApproved,
+			translatePurchaseError,
+			fetchParentalConsentRequiredForSettingUpdate,
+			fetchPurchasingDisabledBySelf,
+			vpcOptimizationEnabled,
+			startAccessManagementUpsellFlow,
+			openPurchaseDisabledModal,
+			isNativePurchasePlatform,
+			isWebCheckoutPlatform,
+		]);
 
 	useEffect(() => {
 		void showVPCOptimization();

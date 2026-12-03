@@ -12,6 +12,7 @@ import { useTranslations, type Namespace } from "@rbx/www-common/i18n";
 import { TranslationProviderSCC } from "@rbx/www-common/i18n/scc";
 import { ToastProvider } from "@rbx/payments/components";
 import { isPremiumUser } from "@rbx/core-scripts/meta/user";
+import { getCurrentUser } from "@rbx/www-common/user";
 import { translations } from "./component.json";
 import { ROOT_ELEMENT_ID } from "./src/constants";
 import { App } from "./src/App";
@@ -22,10 +23,16 @@ import {
 	reportPageLoad,
 	reportPageView,
 	ObsErrorBoundary,
+	trackError,
 } from "./src/observability";
 import { reportInteractive } from "./src/utils/publishMetric";
 import { getBuyRobuxPageDataFromDOM } from "./src/utils/getBuyRobuxPageDataFromDOM";
 import { getEnhancedBuyRobuxPageData } from "./src/utils/getEnhancedBuyRobuxPageData";
+import { logRoutingBackupExposure } from "./src/services/routingBackupExposureService";
+import {
+	CONTROL_ROUTING_VARIANT,
+	ROUTING_VARIANT_QUERY_PARAM,
+} from "./src/constants/buyRobuxRoutingExperiment";
 
 registerReferrerLookup((referrerId) =>
 	dataStores.userDataStore.getUser(referrerId),
@@ -53,6 +60,7 @@ const getUrlParams = () => {
 		ctx: search.get("ctx") ?? undefined,
 		product_id: search.get("product_id") ?? undefined,
 		showHeader: search.get("showHeader") ?? undefined,
+		variant: search.get(ROUTING_VARIANT_QUERY_PARAM) ?? undefined,
 	};
 };
 
@@ -66,7 +74,13 @@ ready(() => {
 	reportPageLoad();
 
 	const isSubscriber = isPremiumUser();
-	const urlParams = getUrlParams();
+	const { variant, ...urlParams } = getUrlParams();
+
+	if (variant === CONTROL_ROUTING_VARIANT && getCurrentUser()?.id) {
+		logRoutingBackupExposure().catch((error: unknown) => {
+			trackError("RoutingBackupExposureFailed", null, error);
+		});
+	}
 
 	const buyRobuxPageData = getBuyRobuxPageDataFromDOM();
 	if (!buyRobuxPageData) {
@@ -76,7 +90,6 @@ ready(() => {
 	const enhancedBuyRobuxPageData = getEnhancedBuyRobuxPageData({
 		buyRobuxPageData,
 		isSubscriber,
-		urlProductId: urlParams.product_id,
 	});
 
 	reportInteractive();

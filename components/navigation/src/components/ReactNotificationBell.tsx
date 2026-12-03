@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { StatusIndicator } from "@rbx/foundation-ui";
 import { sendEventWithTarget } from "@rbx/core-scripts/event-stream";
 import events from "../constants/notificationsEventStreamConstants";
 import NavIcon from "./NavIcon";
@@ -65,12 +66,12 @@ export default function ReactNotificationBell({
 						id="common-notification-bell"
 					/>
 					{unreadCount > 0 && (
-						<span
-							className="notification-red notification bell-red-badge"
-							id="notifications-bell-badge"
-						>
-							{abbreviateUnreadCount(unreadCount)}
-						</span>
+						<StatusIndicator
+							data-testid="notifications-indicator"
+							variant="Numeric"
+							value={abbreviateUnreadCount(unreadCount)}
+							className="absolute top-[0] right-[0] [transform:translate(25%,-25%)]"
+						/>
 					)}
 				</span>
 			</div>

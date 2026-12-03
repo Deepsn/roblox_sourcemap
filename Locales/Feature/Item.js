@@ -138,6 +138,7 @@ Roblox.LangDynamic["Feature.Item"] = {
 	"Label.DeleteFromInventoryPermanently":
 		"We'll remove it from your inventory permanently.",
 	"Message.ItemNotDeleted": "Item wasn't deleted",
+	"Label.Game": "Game",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&
