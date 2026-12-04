@@ -15,7 +15,7 @@ const signInDialogBodyKeys = {
 } as const satisfies Record<SwitchFailureReason, string>;
 
 export type AccountSwitchSignInDialogProps = {
-	readonly failure: SwitchFailure | null;
+	readonly failure: SwitchFailure;
 	readonly onClose: () => void;
 	readonly onSignIn: () => void;
 };
@@ -26,10 +26,9 @@ export const AccountSwitchSignInDialog = ({
 	onSignIn,
 }: AccountSwitchSignInDialogProps): ReactElement => {
 	const translate = useTranslations("Authentication.AccountSwitch");
-
 	return (
 		<Dialog
-			open={failure != null}
+			open
 			isModal
 			size="Small"
 			type="Default"
@@ -40,23 +39,21 @@ export const AccountSwitchSignInDialog = ({
 				}
 			}}
 		>
-			{failure != null && (
-				<DialogContent>
-					<AccountSwitcherBaseConfirmationModal
-						origin={confirmationModalOrigins.UnavailableError}
-						isTextLeftAligned
-						localizedTitleText={translate(
-							"Header.CantSwitchAccountsSentenceCase",
-						)}
-						localizedBodyText={translate(signInDialogBodyKeys[failure.reason])}
-						localizedPrimaryButtonText={translate("Action.SignIn")}
-						primaryButtonCallback={() => {
-							onClose();
-							onSignIn();
-						}}
-					/>
-				</DialogContent>
-			)}
+			<DialogContent>
+				<AccountSwitcherBaseConfirmationModal
+					origin={confirmationModalOrigins.UnavailableError}
+					isTextLeftAligned
+					localizedTitleText={translate(
+						"Header.CantSwitchAccountsSentenceCase",
+					)}
+					localizedBodyText={translate(signInDialogBodyKeys[failure.reason])}
+					localizedPrimaryButtonText={translate("Action.SignIn")}
+					primaryButtonCallback={() => {
+						onClose();
+						onSignIn();
+					}}
+				/>
+			</DialogContent>
 		</Dialog>
 	);
 };

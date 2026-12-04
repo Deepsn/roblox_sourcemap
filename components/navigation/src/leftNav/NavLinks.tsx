@@ -11,15 +11,16 @@ import {
 	targetTypes,
 } from "@rbx/core-scripts/event-stream";
 import {
-	Icon,
-	TIconProps,
+	Button,
 	Dialog,
 	DialogBody,
 	DialogContent,
 	DialogFooter,
 	DialogTitle,
-	Button,
+	Icon,
+	IconButton,
 	StatusIndicator,
+	TIconProps,
 } from "@rbx/foundation-ui";
 import { assetUrl } from "@rbx/www-common/asset";
 import VerifiedBadgeIcon from "@rbx/www-common/components/verified-badge";
@@ -74,56 +75,82 @@ const useRealTimeInvalidation = (event: string, key: string) => {
 	}, [event, key, queryClient]);
 };
 
+const useNoAccountSwitcher = (): [boolean, boolean] => [false, false];
+
 const ProfileNavItem = ({
 	id,
 	displayName,
+	userName,
 	hasVerifiedBadge,
 	verifiedBadgeLabel,
 	isPlusSubscriber,
 }: {
 	id: number;
 	displayName: string;
+	userName: string | null;
 	hasVerifiedBadge: boolean;
 	verifiedBadgeLabel: string;
 	isPlusSubscriber: boolean;
 }) => {
+	const tAlerts = useTranslations("Common.AlertsAndOptions");
 	const AvatarHeadshot = useNavCapability("AvatarHeadshot");
 	const UncheckedBadge = useNavCapability("UncheckedBadge");
 	const showUncheckedBadge =
 		useNavCapability("shouldShowUncheckedBadge")?.() ?? false;
+	const useIsAccountSwitcherAvailableForBrowser =
+		useNavCapability("useIsAccountSwitcherAvailableForBrowser") ??
+		useNoAccountSwitcher;
+	const [isAccountSwitchingEnabled] = useIsAccountSwitcherAvailableForBrowser();
+
 	return (
-		<li>
+		<li className="flex justify-between items-center gap-medium padding-bottom-xsmall">
 			<a
 				href="/users/profile"
-				className={classNames(navItemClasses, interactable)}
+				className="flex items-center gap-medium min-width-0 focus-visible:outline-focus radius-small"
 			>
-				<StateLayer />
-				<span className={iconContainer}>
-					<span className="radius-circle clip size-600">
-						{AvatarHeadshot ? (
-							<AvatarHeadshot userId={id} altName={displayName} />
-						) : null}
+				{AvatarHeadshot ? (
+					<span className="radius-circle clip size-1800 grow-0 shrink-0 basis-auto">
+						<AvatarHeadshot
+							userId={id}
+							altName={displayName}
+							containerClass="!size-1800 grow-0 shrink-0 basis-auto radius-circle clip"
+						/>
 					</span>
-				</span>
-				<span className="flex flex-col gap-xsmall min-width-0 large:flex-row large:align-items-center">
-					<span className="flex gap-xsmall min-width-0 items-center">
-						<span className="text-truncate-end text-no-wrap">
-							{displayName}
+				) : null}
+				<div className="flex flex-col justify-center gap-xsmall min-width-0">
+					<span className="flex flex-col min-width-0">
+						<span className="flex gap-xsmall items-center">
+							<span className="content-emphasis text-title-medium text-truncate-end text-no-wrap">
+								{displayName}
+							</span>
+							{hasVerifiedBadge ? (
+								<VerifiedBadgeIcon
+									size="Small"
+									titleText={verifiedBadgeLabel}
+								/>
+							) : null}
+							{isPlusSubscriber ? (
+								<Icon name="icon-regular-roblox-plus" size="Small" />
+							) : null}
 						</span>
-						{hasVerifiedBadge ? (
-							<VerifiedBadgeIcon size="Small" titleText={verifiedBadgeLabel} />
-						) : null}
-						{isPlusSubscriber ? (
-							<Icon name="icon-regular-roblox-plus" size="Small" />
-						) : null}
+						<span className="content-default text-body-medium text-truncate-end text-no-wrap">
+							{userName == null ? "" : `@${userName}`}
+						</span>
 					</span>
-					{showUncheckedBadge && UncheckedBadge ? (
-						<span className="flex items-center large:fill large:basis-auto large:padding-x-small large:justify-end">
-							<UncheckedBadge />
-						</span>
-					) : null}
-				</span>
+					{showUncheckedBadge && UncheckedBadge ? <UncheckedBadge /> : null}
+				</div>
 			</a>
+			{isAccountSwitchingEnabled && (
+				<IconButton
+					ariaLabel={tAlerts("Label.sSwitchAccount")}
+					icon="icon-regular-chevron-small-down"
+					size="Medium"
+					variant="Utility"
+					isCircular
+					onClick={() => getNavCapability("openAccountSwitcher")?.()}
+					className="grow-0 shrink-0 basis-auto" // TODO: these class names can be removed once @rbx/foundation-ui is updated
+				/>
+			)}
 		</li>
 	);
 };
@@ -330,7 +357,7 @@ export const EventNavItem = () => {
 			<a href={url} className="flex">
 				<img
 					src={assetUrl(plusDays)}
-					alt="Plus Days is here"
+					alt="Check out Plus Days"
 					className="width-full radius-medium"
 				/>
 			</a>
@@ -411,6 +438,7 @@ export default function LeftNavigation({ user }: { user: AuthenticatedUser }) {
 				<ProfileNavItem
 					id={id}
 					displayName={liveNameForDisplay}
+					userName={user.name}
 					hasVerifiedBadge={hasVerifiedBadge}
 					verifiedBadgeLabel={tBadges(
 						"Creator.VerifiedBadgeIconAccessibilityText",

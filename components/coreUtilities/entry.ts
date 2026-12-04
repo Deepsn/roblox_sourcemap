@@ -59,6 +59,14 @@ addExternal(["Roblox", "core-lib", "index"], coreLib);
 addExternal(["Roblox", "core-lib", "url", "index"], coreUrl);
 addExternal(["Roblox", "core-lib", "http", "index"], coreHttp);
 
+// The page's CSRF token, read up front as the Axios client did, so the first POST doesn't get a 403.
+const getInitialCsrfToken = () => {
+	const token = document.querySelector<HTMLMetaElement>(
+		"meta[name='csrf-token']",
+	)?.dataset.token;
+	return token == null || token === "" ? null : token;
+};
+
 try {
 	setClientInterceptors({
 		getUserId: () => {
@@ -75,6 +83,7 @@ try {
 				new Event(hbaUnauthorizedEventName, { cancelable: true }),
 			),
 		getLegacyChallenge,
+		getInitialCsrfToken,
 	});
 } catch {
 	// do nothing for now

@@ -1,14 +1,14 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "@rbx/www-common/i18n";
 import { accountSwitcherStrings } from "../constants/accountSwitcherConstants";
 
-export type accountSelectionProps = {
+export type AccountSelectionProps = {
 	handleAddAccount: () => void;
 };
 
-export const AccountSelection = ({
+export default function AccountSelection({
 	handleAddAccount,
-}: accountSelectionProps): JSX.Element => {
+}: AccountSelectionProps) {
 	const translate = useTranslations("Authentication.AccountSwitch");
 	const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 	return (
@@ -36,6 +36,4 @@ export const AccountSelection = ({
 			{isSubmitting && <div className="spinner spinner-sm spinner-block" />}
 		</div>
 	);
-};
-
-export default AccountSelection;
+}

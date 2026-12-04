@@ -1,27 +1,29 @@
 /**
- * Parses a string into an integer and returns `null` if the parsing failed.
+ * Number formatting in the user's Roblox locale, for code outside React on both websites.
  *
- * Note that if the integer is outside the safe integer range, then a loss of precision will occur.
+ * `@rbx/core-scripts/format/number` re-exports these. Without an explicit locale they format in
+ * the document locale (`getLocaleFromDocument` in `./intl`), not the browser's, so a user with Roblox in
+ * German sees `1.234` even with an English browser.
+ *
+ * The Next.js server has no document, so there they format in `en-us`. A server-rendered component
+ * should pass `useLocale()` from `@rbx/www-common/i18n` as `locale`, the request locale on Next.js,
+ * or the client renders different text and hydration fails.
  */
-export const parseInt = (str: string, radix = 10): number | null => {
-	// eslint-disable-next-line no-restricted-properties
-	const num = Number.parseInt(str, radix);
-	return Number.isNaN(num) ? null : num;
-};
+import { format } from "./intl";
 
-/** Parses a string into a float and returns `null` if the parsing failed or was `NaN`. */
-export const parseFloat = (str: string): number | null => {
-	// eslint-disable-next-line no-restricted-properties
-	const num = Number.parseFloat(str);
-	return Number.isNaN(num) ? null : num;
-};
-
-export const formatNumber = (
+/**
+ * Formats `value` in `locale`, or in the document locale when `locale` is omitted. Returns
+ * `value.toString()` when `Intl` rejects the locale or options.
+ */
+const formatInLocale = (
 	value: number,
 	locale?: string,
 	style?: Intl.NumberFormatOptions["style"],
 	currency?: string,
 ): string => {
+	if (!locale) {
+		return format.number(value, { style, currency });
+	}
 	try {
 		return new Intl.NumberFormat(locale, { style, currency }).format(value);
 	} catch {
@@ -29,17 +31,21 @@ export const formatNumber = (
 	}
 };
 
+/**
+ * @deprecated In React components, use `useFormatter().number()` from `@rbx/www-common/i18n`,
+ * which formats in the provider's locale on both websites, the Next.js server included.
+ */
+export const formatNumber = formatInLocale;
+
 const oneThousand = 1000;
 const tenThousand = 10000;
 const oneMillion = 1000000;
 const oneBillion = 1000000000;
 const oneTrillion = 1000000000000;
 
-// An object, not an enum: tests/www loads core-lib with Node's --experimental-strip-types, which
-// can't run enums.
+// An object, not an enum. Members are typed as the union, like enum members, so
+// `suffixType = suffixNames.withoutPlus` still accepts `withPlus`.
 export type SuffixNames = "withPlus" | "withoutPlus";
-// Members are typed as the union, like enum members, so `suffixType = suffixNames.withoutPlus`
-// still accepts `withPlus`.
 export const suffixNames: {
 	readonly withPlus: SuffixNames;
 	readonly withoutPlus: SuffixNames;
@@ -61,13 +67,14 @@ export const truncNumber = (
 	abbreviationThreshold?: number,
 	suffixType?: SuffixNames,
 	digitsAfterDecimalPoint?: number,
+	locale?: string,
 ): string => {
 	const newValue = `${value}`;
 
 	const threshold = abbreviationThreshold ?? tenThousand;
 
 	if (value < threshold) {
-		return formatNumber(value);
+		return formatInLocale(value, locale);
 	}
 
 	const suffix = suffixType
@@ -108,10 +115,13 @@ export const abbreviateNumber = (
 	suffixType?: SuffixNames,
 	abbreviationThreshold?: number,
 	isFormatEnabledUnderThreshold?: boolean,
+	locale?: string,
 ): string => {
 	let newValue = `${value}`;
 	if (abbreviationThreshold && value < abbreviationThreshold) {
-		return isFormatEnabledUnderThreshold ? formatNumber(value) : newValue;
+		return isFormatEnabledUnderThreshold
+			? formatInLocale(value, locale)
+			: newValue;
 	}
 	const suffix = suffixType
 		? suffixes[suffixType]

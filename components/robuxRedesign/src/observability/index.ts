@@ -61,11 +61,43 @@ export const observabilityRegistry = {
 				"IneligiblePurchase",
 				"UnsupportedPlatform",
 				"UnexpectedPurchaseRedirectCall",
+				// A tap while another purchase was in progress: ignored on Next.js, and only counted on
+				// .NET, where the spinner measures but never shows or blocks.
+				{
+					name: "PurchaseTapIgnoredWhilePending",
+					dimensions: ["platform", "stack", "entry"],
+				},
+				// One per purchase spinner attempt, when it ends.
+				{
+					name: "PurchaseSpinnerEnded",
+					dimensions: ["platform", "stack", "entry", "end", "duration"],
+				},
+				// The part of an attempt after the purchase left the page.
+				{
+					name: "PurchaseSpinnerHandoffWait",
+					dimensions: ["platform", "stack", "signal", "duration"],
+				},
+				// After the iOS handoff cap ended an attempt: what arrived later, and how long after the cap.
+				{
+					name: "PurchaseSpinnerLateHandoffSignal",
+					dimensions: ["platform", "stack", "signal", "delay"],
+				},
+				// A step that finished after its attempt had already ended.
+				{
+					name: "PurchaseSpinnerLateSettle",
+					dimensions: ["platform", "stack"],
+				},
 				"PurchaseRedirectUrlEmpty",
 				"IosPurchaseRestartAlertShown",
 				{
 					name: "NativePurchaseUiShownTime",
 					dimensions: ["bucket", "tapCount", "appMinorVersion", "isSub"],
+				},
+				// Same handoff, timed to the first hidden page (on Android, the Play sheet opening), and
+				// whether the blur came first. No appMinorVersion, to keep the series count low.
+				{
+					name: "NativePurchaseUiHiddenTime",
+					dimensions: ["bucket", "afterBlur"],
 				},
 			],
 			errors: ["ApplePayAvailabilityException"],
@@ -310,13 +342,6 @@ export const observabilityRegistry = {
 				"LoginRedirectExperimentFetchFailed",
 				"LoginRedirectLayerExposureError",
 			],
-		},
-		routingExposure: {
-			counters: [
-				"RoutingBackupExposureAttempted",
-				{ name: "RoutingBackupAssignment", dimensions: ["assignment"] },
-			],
-			errors: ["RoutingBackupExposureFailed"],
 		},
 		earlyClick: {
 			// Every tap the inline capture script (modules/earlyClick/utils/capture.ts) held is counted as `held`
