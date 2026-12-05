@@ -12,7 +12,8 @@ export type PurchaseSpinnerAttempt = {
 	 * Ends the spinner the way the step finished. A modal or a failure ends it right away. A handoff
 	 * keeps it until the window loses focus, the page is hidden or restored from the back-forward
 	 * cache, or 30 seconds pass (3 seconds for an iOS native store handoff, where native blurs the
-	 * page right away). A superseded quick pay prepare ends it right away on the .NET page, and leaves
+	 * page right away, and 10 seconds for an Android one, where the Play sheet hides the page within
+	 * about 2 seconds). A superseded quick pay prepare ends it right away on the .NET page, and leaves
 	 * it to the 30-second timeout where the spinner shows.
 	 */
 	settle: (outcome: PurchaseStepOutcome) => void;

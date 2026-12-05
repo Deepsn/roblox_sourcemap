@@ -122,8 +122,9 @@ export function reportPurchaseSpinnerEnded(
 }
 
 /**
- * What arrived after the iOS handoff cap ended an attempt: a signal, `newTap` if the user started
- * another attempt first, or `none` if nothing did within 30 seconds of the handoff.
+ * What arrived after a native store handoff cap (iOS or Android) ended an attempt: a signal,
+ * `newTap` if the user started another attempt first, or `none` if nothing did within 30 seconds of
+ * the handoff.
  */
 export type PurchaseSpinnerLateSignal =
 	| Extract<PurchaseHandoffSignal, "blur" | "hidden" | "pageshow">
@@ -138,8 +139,8 @@ export type PurchaseSpinnerLateSignalReport = {
 };
 
 /**
- * Reports a signal that came after the iOS handoff cap ended an attempt, or that none came: a
- * counter for dashboards, and a payments-flow event to join with the purchase. Reported once per
+ * Reports a signal that came after a native store handoff cap ended an attempt, or that none came:
+ * a counter for dashboards, and a payments-flow event to join with the purchase. Reported once per
  * capped attempt.
  */
 export function reportPurchaseSpinnerLateHandoffSignal(

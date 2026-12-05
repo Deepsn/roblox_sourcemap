@@ -61,6 +61,17 @@ export const observabilityRegistry = {
 				"IneligiblePurchase",
 				"UnsupportedPlatform",
 				"UnexpectedPurchaseRedirectCall",
+				"PurchaseRedirectUrlEmpty",
+				"IosPurchaseRestartAlertShown",
+				{
+					name: "NativePurchaseUiShownTime",
+					dimensions: ["bucket", "tapCount", "appMinorVersion", "isSub"],
+				},
+			],
+			errors: ["ApplePayAvailabilityException"],
+		},
+		purchaseSpinner: {
+			counters: [
 				// A tap while another purchase was in progress: ignored on Next.js, and only counted on
 				// .NET, where the spinner measures but never shows or blocks.
 				{
@@ -77,7 +88,8 @@ export const observabilityRegistry = {
 					name: "PurchaseSpinnerHandoffWait",
 					dimensions: ["platform", "stack", "signal", "duration"],
 				},
-				// After the iOS handoff cap ended an attempt: what arrived later, and how long after the cap.
+				// After a native store handoff cap ended an attempt: what arrived later, and how long after
+				// the cap.
 				{
 					name: "PurchaseSpinnerLateHandoffSignal",
 					dimensions: ["platform", "stack", "signal", "delay"],
@@ -87,20 +99,18 @@ export const observabilityRegistry = {
 					name: "PurchaseSpinnerLateSettle",
 					dimensions: ["platform", "stack"],
 				},
-				"PurchaseRedirectUrlEmpty",
-				"IosPurchaseRestartAlertShown",
-				{
-					name: "NativePurchaseUiShownTime",
-					dimensions: ["bucket", "tapCount", "appMinorVersion", "isSub"],
-				},
-				// Same handoff, timed to the first hidden page (on Android, the Play sheet opening), and
-				// whether the blur came first. No appMinorVersion, to keep the series count low.
+			],
+		},
+		nativePurchaseHandoff: {
+			counters: [
+				// Same handoff as NativePurchaseUiShownTime (in `purchase`), timed to the first hidden page
+				// (on Android, the Play sheet opening), and whether the blur came first. No
+				// appMinorVersion, to keep the series count low.
 				{
 					name: "NativePurchaseUiHiddenTime",
 					dimensions: ["bucket", "afterBlur"],
 				},
 			],
-			errors: ["ApplePayAvailabilityException"],
 		},
 		purchaseEligibility: {
 			counters: [

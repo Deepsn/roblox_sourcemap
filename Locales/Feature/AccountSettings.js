@@ -2937,6 +2937,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 		"Update {settingName} on your child’s account",
 	"ScopeType.ExtendedServices": "your Extended Services billing",
 	"ScopeType.UniverseLocalization": "your experience localization",
+	"ScopeType.Badge": "your badges",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

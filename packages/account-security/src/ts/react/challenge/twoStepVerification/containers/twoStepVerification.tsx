@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Route, Switch, useHistory } from "react-router";
 import { DialogBody, ProgressCircle } from "@rbx/foundation-ui";
-import ChallengeDialog from "../../../common/challengeDialog";
+import AccountSecurityDialog from "../../../common/accountSecurityDialog";
 import usePlatformSupportsPasskeyAndSecurityKey from "../../../common/hooks/usePlatformSupportsPasskeyAndSecurityKey";
 import useTwoStepVerificationContext from "../hooks/useTwoStepVerificationContext";
 import {
@@ -15,12 +15,12 @@ import InlineChallengeBody from "../../../common/inlineChallengeBody";
 import { InlineChallengeFooter } from "../../../common/inlineChallengeFooter";
 import {
 	FooterButtonConfig,
-	ChallengeDialogFooter,
-} from "../../../common/challengeDialogFooter";
+	AccountSecurityDialogFooter,
+} from "../../../common/accountSecurityDialogFooter";
 import {
-	ChallengeDialogHeader,
+	AccountSecurityDialogHeader,
 	HeaderButtonType,
-} from "../../../common/challengeDialogHeader";
+} from "../../../common/accountSecurityDialogHeader";
 import { TIMEOUT_BEFORE_CALLBACK_MILLISECONDS } from "../app.config";
 import MediaTypeList from "../components/mediaTypeList";
 import SwitchMediaType from "../components/switchMediaType";
@@ -591,7 +591,7 @@ const TwoStepVerification: React.FC = () => {
 		const BodyElement = renderInline ? InlineChallengeBody : DialogBody;
 		const FooterElement = renderInline
 			? InlineChallengeFooter
-			: ChallengeDialogFooter;
+			: AccountSecurityDialogFooter;
 
 		if (pageLoadError) {
 			return (
@@ -656,12 +656,12 @@ const TwoStepVerification: React.FC = () => {
 			{getPageContent()}
 		</InlineChallenge>
 	) : (
-		<ChallengeDialog
+		<AccountSecurityDialog
 			open={isModalVisible}
 			onClose={closeModal}
 			isKeyboardDismissible={false}
 		>
-			<ChallengeDialogHeader
+			<AccountSecurityDialogHeader
 				headerText={modalTitleText}
 				buttonType={HeaderButtonType.CLOSE}
 				buttonAction={closeModal}
@@ -669,7 +669,7 @@ const TwoStepVerification: React.FC = () => {
 				headerInfo={null}
 			/>
 			{getPageContent()}
-		</ChallengeDialog>
+		</AccountSecurityDialog>
 	);
 };
 

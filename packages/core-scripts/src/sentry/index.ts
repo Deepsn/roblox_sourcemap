@@ -2,7 +2,7 @@ import type {
 	startSpan,
 	getActiveSpan,
 	flush,
-	captureException,
+	captureException as sentryCaptureException,
 } from "@sentry/browser";
 
 /**
@@ -15,7 +15,7 @@ export type SentryGlobal = {
 	startSpan: typeof startSpan;
 	getActiveSpan: typeof getActiveSpan;
 	flush: typeof flush;
-	captureException: typeof captureException;
+	captureException: typeof sentryCaptureException;
 };
 
 /**
@@ -46,4 +46,14 @@ export const reportError = (
 		error,
 		context ? { extra: context } : undefined,
 	);
+};
+
+/**
+ * Reports an exception with a full capture context (tags, extra, fingerprint). No-op until the
+ * Sentry pack installs its global.
+ */
+export const captureException = (
+	...args: Parameters<SentryGlobal["captureException"]>
+): void => {
+	getSentry()?.captureException(...args);
 };

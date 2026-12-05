@@ -2,13 +2,13 @@ import React from "react";
 import { Button, DialogBody } from "@rbx/foundation-ui";
 import { TTailwindIconClass } from "@rbx/foundation-tailwind/classes";
 import { ForceActionRedirect } from "@rbx/generic-challenge-types";
-import ChallengeDialog from "../../../common/challengeDialog";
+import AccountSecurityDialog from "../../../common/accountSecurityDialog";
 import InlineChallenge from "../../../common/inlineChallenge";
 import InlineChallengeBody from "../../../common/inlineChallengeBody";
 import {
-	ChallengeDialogHeader,
+	AccountSecurityDialogHeader,
 	HeaderButtonType,
-} from "../../../common/challengeDialogHeader";
+} from "../../../common/accountSecurityDialogHeader";
 import { translationsParametersByKey } from "../app.config";
 import useCloseModal from "../hooks/useCloseModal";
 import useForceActionRedirectContext from "../hooks/useForceActionRedirectContext";
@@ -161,8 +161,8 @@ const ForcePasswordlessLogin: React.FC<{
 			{pageContent}
 		</InlineChallenge>
 	) : (
-		<ChallengeDialog open={isModalVisible} onClose={closeModal}>
-			<ChallengeDialogHeader
+		<AccountSecurityDialog open={isModalVisible} onClose={closeModal}>
+			<AccountSecurityDialogHeader
 				headerText={resources.Header}
 				buttonType={HeaderButtonType.CLOSE}
 				buttonAction={closeModal}
@@ -170,7 +170,7 @@ const ForcePasswordlessLogin: React.FC<{
 				headerInfo={null}
 			/>
 			{pageContent}
-		</ChallengeDialog>
+		</AccountSecurityDialog>
 	);
 };
 

@@ -20,8 +20,9 @@ export type PurchaseHandoffSignal =
  * Calls `onDone` once the purchase has left the page, with the signal that showed it: the window
  * loses focus to a native purchase sheet or the device browser, the page is hidden, or it comes
  * back from the back-forward cache. If none of that happens within `timeoutMs` (30 seconds by
- * default), it gives up and calls `onDone` anyway. A page that navigates away is unloaded before
- * any of this matters. Returns a function that stops waiting without calling `onDone`.
+ * default, shorter for the spinner's iOS and Android native store caps), it gives up and calls
+ * `onDone` anyway. A page that navigates away is unloaded before any of this matters. Returns a
+ * function that stops waiting without calling `onDone`.
  */
 export function waitForPurchaseHandoff(
 	onDone: (signal: PurchaseHandoffSignal) => void,

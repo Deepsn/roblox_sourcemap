@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { DialogBody } from "@rbx/foundation-ui";
 import * as TwoStepVerification from "../../../../common/request/types/twoStepVerification";
 import InlineChallengeBody from "../../../common/inlineChallengeBody";
-import ChallengeInputControl from "../../../common/challengeInputControl";
+import AccountSecurityInput from "../../../common/accountSecurityInput";
 import { validateTrue } from "../../../common/inputValidation";
 import RememberDeviceCheckBox from "../components/rememberDeviceCheckBox";
 import VerificationFooter, {
@@ -159,7 +159,7 @@ const RecoveryCodeInput: React.FC<Props> = ({
 					{resources.Label.EnterRecoveryCode}
 				</p>
 
-				<ChallengeInputControl
+				<AccountSecurityInput
 					id="two-step-verification-code-input"
 					inputType="text"
 					disabled={requestInFlight}

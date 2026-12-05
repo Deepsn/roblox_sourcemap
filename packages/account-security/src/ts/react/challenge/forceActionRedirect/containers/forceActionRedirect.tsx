@@ -1,17 +1,17 @@
 import React from "react";
 import { DialogBody } from "@rbx/foundation-ui";
-import ChallengeDialog from "../../../common/challengeDialog";
+import AccountSecurityDialog from "../../../common/accountSecurityDialog";
 import InlineChallenge from "../../../common/inlineChallenge";
 import InlineChallengeBody from "../../../common/inlineChallengeBody";
 import { InlineChallengeFooter } from "../../../common/inlineChallengeFooter";
 import {
 	FooterButtonConfig,
-	ChallengeDialogFooter,
-} from "../../../common/challengeDialogFooter";
+	AccountSecurityDialogFooter,
+} from "../../../common/accountSecurityDialogFooter";
 import {
-	ChallengeDialogHeader,
+	AccountSecurityDialogHeader,
 	HeaderButtonType,
-} from "../../../common/challengeDialogHeader";
+} from "../../../common/accountSecurityDialogHeader";
 import { ACCOUNT_SETTINGS_SECURITY_PATH } from "../app.config";
 import useCloseModal from "../hooks/useCloseModal";
 import useForceActionRedirectContext from "../hooks/useForceActionRedirectContext";
@@ -71,7 +71,7 @@ const ForceActionRedirect: React.FC = () => {
 		const BodyElement = renderInline ? InlineChallengeBody : DialogBody;
 		const FooterElement = renderInline
 			? InlineChallengeFooter
-			: ChallengeDialogFooter;
+			: AccountSecurityDialogFooter;
 		const lockIconClassName = renderInline
 			? "inline-challenge-protection-shield-icon"
 			: "modal-protection-shield-icon";
@@ -101,8 +101,8 @@ const ForceActionRedirect: React.FC = () => {
 			{getPageContent()}
 		</InlineChallenge>
 	) : (
-		<ChallengeDialog open={isModalVisible} onClose={closeModal}>
-			<ChallengeDialogHeader
+		<AccountSecurityDialog open={isModalVisible} onClose={closeModal}>
+			<AccountSecurityDialogHeader
 				headerText={resources.Header}
 				buttonType={HeaderButtonType.CLOSE}
 				buttonAction={closeModal}
@@ -110,7 +110,7 @@ const ForceActionRedirect: React.FC = () => {
 				headerInfo={null}
 			/>
 			{getPageContent()}
-		</ChallengeDialog>
+		</AccountSecurityDialog>
 	);
 };
 

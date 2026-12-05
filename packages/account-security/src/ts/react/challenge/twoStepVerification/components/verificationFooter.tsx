@@ -62,7 +62,9 @@ const VerificationFooter: React.FC<Props> = ({
 	}
 
 	return (
-		<DialogFooter className="challenge-dialog-footer">{footer}</DialogFooter>
+		<DialogFooter className="account-security-dialog-footer">
+			{footer}
+		</DialogFooter>
 	);
 };
 

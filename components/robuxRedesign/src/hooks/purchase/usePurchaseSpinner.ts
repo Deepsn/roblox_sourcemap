@@ -12,13 +12,17 @@ import type {
 	PurchaseSpinner,
 	PurchaseSpinnerAttempt,
 } from "../../contexts/PurchaseSpinnerContext";
-import type { PurchaseStepOutcome } from "../../types/purchaseStepOutcome";
+import type {
+	PurchaseHandoffTarget,
+	PurchaseStepOutcome,
+} from "../../types/purchaseStepOutcome";
 import { isNextJs } from "../../utils/isNextJs";
 import {
 	getPurchaseSpinnerPlatform,
 	type PurchaseSpinnerEndedReport,
 	type PurchaseSpinnerEntry,
 	type PurchaseSpinnerLateSignal,
+	type PurchaseSpinnerPlatform,
 	type PurchaseSpinnerTelemetryContext,
 	reportPurchaseSpinnerEnded,
 	reportPurchaseSpinnerLateHandoffSignal,
@@ -34,12 +38,35 @@ import {
 /** Longest a purchase step can show the spinner before it ends anyway. */
 export const PURCHASE_SPINNER_TIMEOUT_MS = 30000;
 
-/**
- * Longest the spinner waits for an iOS native store handoff. Native shows its own spinner and blurs
- * the page within about 40 ms, so this only matters when no signal comes: mostly a repeat purchase
- * on the same page, or native's "previous purchase in progress" alert.
- */
+/** Longest the spinner waits for an iOS native store handoff. */
 export const IOS_NATIVE_PURCHASE_HANDOFF_TIMEOUT_MS = 3000;
+
+/** Longest the spinner waits for an Android native store handoff. */
+export const ANDROID_NATIVE_PURCHASE_HANDOFF_TIMEOUT_MS = 10000;
+
+/**
+ * How long the spinner waits for a native store handoff on iOS and Android, or undefined for the
+ * 30-second default. On iOS, native shows its own spinner and blurs the page within about 40 ms,
+ * so the cap only matters when no signal comes: mostly a repeat purchase on the same page, or
+ * native's "previous purchase in progress" alert. On Android, the page is hidden when the Play
+ * sheet opens, usually within 2 seconds, so the cap mostly ends attempts that get no signal, or
+ * where a native dialog is still open.
+ */
+function getHandoffCapMs(
+	platform: PurchaseSpinnerPlatform,
+	to: PurchaseHandoffTarget,
+): number | undefined {
+	if (to !== "nativeStore") {
+		return undefined;
+	}
+	if (platform === "ios") {
+		return IOS_NATIVE_PURCHASE_HANDOFF_TIMEOUT_MS;
+	}
+	if (platform === "android") {
+		return ANDROID_NATIVE_PURCHASE_HANDOFF_TIMEOUT_MS;
+	}
+	return undefined;
+}
 
 type AttemptState = {
 	entry: PurchaseSpinnerEntry;
@@ -50,7 +77,7 @@ type AttemptState = {
 	stopWaitingForHandoff?: () => void;
 };
 
-/** An attempt the iOS cap ended, still listening for a late handoff signal. */
+/** An attempt a native store handoff cap ended, still listening for a late handoff signal. */
 type LateSignalListener = {
 	entry: PurchaseSpinnerEntry;
 	cappedAt: number;
@@ -109,7 +136,8 @@ export function usePurchaseSpinner({
 	const pendingRef = useRef(new Set<AttemptState>());
 	// The attempt the spinner is showing for.
 	const shownRef = useRef<AttemptState | undefined>(undefined);
-	// Attempts the iOS cap ended that still listen for a late handoff signal. They only report.
+	// Attempts a native store handoff cap ended that still listen for a late handoff signal. They
+	// only report.
 	const lateRef = useRef(new Set<LateSignalListener>());
 
 	const begin = useCallback(
@@ -167,10 +195,10 @@ export function usePurchaseSpinner({
 				});
 			};
 
-			// After the iOS cap, measures what arrives until 30 seconds after the handoff, or until a new
-			// attempt begins. It only reports: the attempt has already ended, so it never touches the
-			// spinner or the tap lock.
-			const listenForLateSignal = () => {
+			// After a native store handoff cap, measures what arrives until 30 seconds after the handoff,
+			// or until a new attempt begins. It only reports: the attempt has already ended, so it never
+			// touches the spinner or the tap lock.
+			const listenForLateSignal = (capMs: number) => {
 				const late = lateRef.current;
 				const listener: LateSignalListener = {
 					entry,
@@ -187,8 +215,7 @@ export function usePurchaseSpinner({
 						delayMs:
 							lateSignal === "none" ? undefined : now() - listener.cappedAt,
 					});
-				}, PURCHASE_HANDOFF_TIMEOUT_MS -
-					IOS_NATIVE_PURCHASE_HANDOFF_TIMEOUT_MS);
+				}, PURCHASE_HANDOFF_TIMEOUT_MS - capMs);
 			};
 
 			pending.add(attempt);
@@ -214,22 +241,21 @@ export function usePurchaseSpinner({
 							}
 							window?.clearTimeout(attempt.timer);
 							const handedOffAt = now();
-							const isIosNativeStore =
-								telemetryRef.current.platform === "ios" &&
-								outcome.to === "nativeStore";
+							const capMs = getHandoffCapMs(
+								telemetryRef.current.platform,
+								outcome.to,
+							);
 							attempt.stopWaitingForHandoff = waitForPurchaseHandoff(
 								(signal) => {
 									finish(HANDOFF_ENDS[signal], {
 										handoff: { signal, waitMs: now() - handedOffAt },
 										detail: outcome.to,
 									});
-									if (isIosNativeStore && signal === "timeout") {
-										listenForLateSignal();
+									if (capMs !== undefined && signal === "timeout") {
+										listenForLateSignal(capMs);
 									}
 								},
-								isIosNativeStore
-									? IOS_NATIVE_PURCHASE_HANDOFF_TIMEOUT_MS
-									: PURCHASE_HANDOFF_TIMEOUT_MS,
+								capMs ?? PURCHASE_HANDOFF_TIMEOUT_MS,
 							);
 							break;
 						}

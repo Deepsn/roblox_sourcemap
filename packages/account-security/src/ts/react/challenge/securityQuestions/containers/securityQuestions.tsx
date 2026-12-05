@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { DialogBody, ProgressCircle } from "@rbx/foundation-ui";
-import ChallengeDialog from "../../../common/challengeDialog";
+import AccountSecurityDialog from "../../../common/accountSecurityDialog";
 import { getAbsoluteUrl } from "@rbx/core-scripts/endpoints";
 import {
 	AnswerPrompt,
@@ -18,12 +18,12 @@ import InlineChallengeBody from "../../../common/inlineChallengeBody";
 import { InlineChallengeFooter } from "../../../common/inlineChallengeFooter";
 import {
 	FooterButtonConfig,
-	ChallengeDialogFooter,
-} from "../../../common/challengeDialogFooter";
+	AccountSecurityDialogFooter,
+} from "../../../common/accountSecurityDialogFooter";
 import {
-	ChallengeDialogHeader,
+	AccountSecurityDialogHeader,
 	HeaderButtonType,
-} from "../../../common/challengeDialogHeader";
+} from "../../../common/accountSecurityDialogHeader";
 import { SECURITY_NOTIFICATION_PATH } from "../app.config";
 import AnswerChoiceView from "../components/answerChoiceView";
 import {
@@ -383,7 +383,7 @@ const SecurityQuestions: React.FC = () => {
 		const BodyElement = renderInline ? InlineChallengeBody : DialogBody;
 		const FooterElement = renderInline
 			? InlineChallengeFooter
-			: ChallengeDialogFooter;
+			: AccountSecurityDialogFooter;
 		const lockIconClassName = renderInline
 			? "inline-challenge-lock-icon"
 			: "modal-lock-icon";
@@ -526,8 +526,8 @@ const SecurityQuestions: React.FC = () => {
 			{getPageContent()}
 		</InlineChallenge>
 	) : (
-		<ChallengeDialog open={isModalVisible} onClose={closeModal}>
-			<ChallengeDialogHeader
+		<AccountSecurityDialog open={isModalVisible} onClose={closeModal}>
+			<AccountSecurityDialogHeader
 				headerText={resources.Header.PleaseConfirmYourIdentity}
 				buttonType={
 					userWasForceReset ? HeaderButtonType.HIDDEN : HeaderButtonType.CLOSE
@@ -537,7 +537,7 @@ const SecurityQuestions: React.FC = () => {
 				headerInfo={null}
 			/>
 			{getPageContent()}
-		</ChallengeDialog>
+		</AccountSecurityDialog>
 	);
 };
 

@@ -5,6 +5,7 @@ import {
 } from "./proto";
 import type { Attributes, FireTelemetryHistogramFn } from "../types";
 import { isValidIdentifier } from "../validate";
+import { hasBigInt } from "./hasBigInt";
 
 const DEFAULT_FLUSH_INTERVAL_MS = 5000;
 
@@ -112,9 +113,14 @@ export function createFireTelemetryHistogram(
 ): FireTelemetryHistogramFn {
 	const flushIntervalMs = options.flushIntervalMs ?? DEFAULT_FLUSH_INTERVAL_MS;
 
+	// A throwing onError must not escape into telemetry callers; fall back to console.error.
 	function reportError(msg: string, context: { name: string }): void {
 		if (options.onError) {
-			options.onError(msg, context);
+			try {
+				options.onError(msg, context);
+			} catch (onErrorFailure) {
+				console.error(msg, context, onErrorFailure);
+			}
 		} else {
 			console.error(msg, context);
 		}
@@ -124,6 +130,10 @@ export function createFireTelemetryHistogram(
 		reportError(`@rbx/web-telemetry: invalid featureName "${featureName}"`, {
 			name: featureName,
 		});
+		return () => {}; // eslint-disable-line @typescript-eslint/no-empty-function
+	}
+
+	if (!hasBigInt()) {
 		return () => {}; // eslint-disable-line @typescript-eslint/no-empty-function
 	}
 
@@ -157,11 +167,7 @@ export function createFireTelemetryHistogram(
 		return { bucketIndices, countsInBuckets };
 	}
 
-	function flush(forceSync = false): void {
-		if (accumulators.size === 0) {
-			return;
-		}
-
+	function send(forceSync: boolean): void {
 		const snapshot = accumulators;
 		accumulators = new Map();
 		const nowMs = BigInt(Date.now());
@@ -195,6 +201,22 @@ export function createFireTelemetryHistogram(
 			sendHistogramBatchSync(histograms, nowMs, version, uuid);
 		} else {
 			sendHistogramBatch(histograms, nowMs, version, uuid);
+		}
+	}
+
+	function flush(forceSync = false): void {
+		if (accumulators.size === 0) {
+			return;
+		}
+		try {
+			send(forceSync);
+		} catch (error) {
+			reportError(
+				`@rbx/web-telemetry: failed to send histograms: ${String(error)}`,
+				{
+					name: featureName,
+				},
+			);
 		}
 	}
 

@@ -11,11 +11,11 @@ import {
 	SolverParameters,
 	SolverType,
 } from "../../../../common/algorithm/solverCommon";
-import ChallengeDialog from "../../../common/challengeDialog";
+import AccountSecurityDialog from "../../../common/accountSecurityDialog";
 import {
-	ChallengeDialogHeader,
+	AccountSecurityDialogHeader,
 	HeaderButtonType,
-} from "../../../common/challengeDialogHeader";
+} from "../../../common/accountSecurityDialogHeader";
 import InlineChallenge from "../../../common/inlineChallenge";
 import InlineChallengeBody from "../../../common/inlineChallengeBody";
 import {
@@ -382,11 +382,11 @@ const ProofOfSpace: React.FC = () => {
 			{getPageContent()}
 		</InlineChallenge>
 	) : (
-		<ChallengeDialog
+		<AccountSecurityDialog
 			open={isModalVisible}
 			onClose={terminateComputationAndCloseModal}
 		>
-			<ChallengeDialogHeader
+			<AccountSecurityDialogHeader
 				headerText={resources.Description.VerifyingYouAreNotBot}
 				buttonType={HeaderButtonType.CLOSE}
 				buttonAction={terminateComputationAndCloseModal}
@@ -394,7 +394,7 @@ const ProofOfSpace: React.FC = () => {
 				headerInfo={null}
 			/>
 			{getPageContent()}
-		</ChallengeDialog>
+		</AccountSecurityDialog>
 	);
 };
 

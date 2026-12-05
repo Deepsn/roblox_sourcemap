@@ -24,7 +24,7 @@ import {
 } from "./sensor";
 import "../../../../../css/tailwind.css";
 import "../../../../../css/challenge/captchaV2/captchaV2.css";
-import "../../../../../css/common/challengeText.css";
+import "../../../../../css/common/accountSecurityText.css";
 
 // Technical reason forwarded to the invalidation callback; never displayed.
 const INVALIDATION_ERROR_MESSAGE = "CaptchaV2 verification failed";
@@ -150,6 +150,7 @@ const CaptchaV2: FC = () => {
 				// ABR: a pass means the backend accepted the solve.
 				if (isRetry) {
 					eventService.sendAbrAcceptedEvent(blockUuidRef.current ?? "");
+					metricsService.fireAbrAcceptedEvent();
 				}
 				complete(result.value.redemption_token);
 				return;
@@ -170,6 +171,7 @@ const CaptchaV2: FC = () => {
 						// showChallenge swaps in the new block below), not the fresh block
 						// from the 403 — so abrSucceeded -> abrRejected joins by uuid.
 						eventService.sendAbrRejectedEvent(blockUuidRef.current ?? "");
+						metricsService.fireAbrRejectedEvent();
 						setFailed(true);
 					}
 					// The re-rendered widget is interactive again; drop the verify spinner.
@@ -194,6 +196,7 @@ const CaptchaV2: FC = () => {
 			requestService.captchaV2,
 			showChallenge,
 			eventService,
+			metricsService,
 		],
 	);
 	verifyRef.current = verify;
@@ -223,6 +226,7 @@ const CaptchaV2: FC = () => {
 			const uuid = blockUuidRef.current ?? "";
 			if (isValid) {
 				eventService.sendAbrSucceededEvent(uuid);
+				metricsService.fireAbrSucceededEvent();
 				// Optimistically clear any prior retry error. If the re-verify comes
 				// back with another `403`, `verify(true)` sets it again.
 				setFailed(false);
@@ -232,6 +236,7 @@ const CaptchaV2: FC = () => {
 				// The user failed the widget; vendor keeps it mounted for another
 				// attempt, so prompt a retry.
 				eventService.sendAbrFailedEvent(uuid);
+				metricsService.fireAbrFailedEvent();
 				setFailed(true);
 			}
 		});
@@ -264,13 +269,20 @@ const CaptchaV2: FC = () => {
 		// abrLoaded per load so the data lake counts actual presentations — the
 		// challengeDisplayed event fires only once for the whole retry loop.
 		eventService.sendAbrLoadedEvent(blockResponse.uuid);
+		metricsService.fireAbrLoadedEvent();
 		return startCustomChallenge(blockResponse, {
 			buttonLabel: resources.Action.PressAndHold,
 			// A finished attempt (solve or fail) shows spinner, later "render" event clears.
 			onCaptchaEvent: (status) =>
 				setVerifying(status === "succeeded" || status === "failed"),
 		});
-	}, [blockResponse, container, resources.Action.PressAndHold, eventService]);
+	}, [
+		blockResponse,
+		container,
+		resources.Action.PressAndHold,
+		eventService,
+		metricsService,
+	]);
 
 	// Tear down once the challenge reaches a terminal state. The terminal
 	// callbacks still fire from the context provider's effects, which are
@@ -356,7 +368,7 @@ const CaptchaV2: FC = () => {
 			hasCloseAffordance
 			closeLabel={resources.Label.Cancel}
 		>
-			<DialogContent className="challenge-text-base">
+			<DialogContent className="account-security-text-base">
 				<DialogBody className="flex flex-col">
 					<DialogTitle className="text-heading-small padding-bottom-small">
 						{resources.Title.VerifyHuman}

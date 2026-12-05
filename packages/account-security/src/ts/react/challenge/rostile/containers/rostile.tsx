@@ -5,11 +5,11 @@ import {
 	RostileError,
 	Solution,
 } from "../../../../common/request/types/rostile";
-import ChallengeDialog from "../../../common/challengeDialog";
+import AccountSecurityDialog from "../../../common/accountSecurityDialog";
 import {
-	ChallengeDialogHeader,
+	AccountSecurityDialogHeader,
 	HeaderButtonType,
-} from "../../../common/challengeDialogHeader";
+} from "../../../common/accountSecurityDialogHeader";
 import InlineChallenge from "../../../common/inlineChallenge";
 import InlineChallengeBody from "../../../common/inlineChallengeBody";
 import "../../../../../css/challenge/rostile/rostileDialog.css";
@@ -205,7 +205,7 @@ const Rostile: React.FC = () => {
 			{getPageContent()}
 		</InlineChallenge>
 	) : (
-		<ChallengeDialog
+		<AccountSecurityDialog
 			className="challenge-rostile-dialog"
 			open={isModalVisible}
 			onClose={
@@ -214,7 +214,7 @@ const Rostile: React.FC = () => {
 					: closeModalAbandon
 			}
 		>
-			<ChallengeDialogHeader
+			<AccountSecurityDialogHeader
 				headerText={
 					answerState !== AnswerState.COMPLETED_ERROR
 						? resources.Description.VerificationHeader
@@ -230,7 +230,7 @@ const Rostile: React.FC = () => {
 				headerInfo={null}
 			/>
 			{getPageContent()}
-		</ChallengeDialog>
+		</AccountSecurityDialog>
 	);
 };
 export default Rostile;
