@@ -609,6 +609,7 @@ Roblox.LangDynamic["Feature.NotApproved"] = {
 		"We don't allow assets that show or promote harmful or illegal things, like:",
 	"Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct":
 		"Drugs, alcohol, tobacco, or vaping\nDiet pills or steroids\nInstructions for making weapons or explosives\nRealistic modern firearms (other than in-game items)\nUnplayable gambling imagery when prohibited locally",
+	"ViewStandard.RuleExpl.Asset": "View our Community Standards",
 	"Label.AbuseType.AgeInappropriateMetadata": "Age Inappropriate Metadata",
 	"Label.Sublabel.TCSBypassWarning.Note":
 		"Your experience is not properly integrated with Roblox’s TextChat Service API. Please refer to https://create.roblox.com/docs/chat/guidelines to bring your experience within Terms of Use. See https://create.roblox.com/docs/ui/temporary-limits for more information.\nCommon culprits are Signs, Bulletin Boards, Pet names, License plates, Trading systems, Announcement systems, Admin Tools, Comment Systems, and other free-text inputs. Some admin modules include messaging features that may bypass chat rules. Such features must be changed, removed, or rate limited to 1 update per minute.",
