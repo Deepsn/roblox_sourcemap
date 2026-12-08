@@ -59,6 +59,12 @@ Roblox.LangDynamic["Feature.LegallySensitiveContent"] = {
 		"This allows your child to join games and/or chat with friends",
 	"Description.ParentSide.FriendsChat":
 		"This allows your child to chat with friends",
+	"Heading.ParentUpdatesOptIn.GeneralMarketing":
+		"Do you want parent tips from us?",
+	"Description.ParentUpdatesOptIn.GeneralMarketing":
+		"We'll send safety tips, news about new features, and learning resources to your inbox. You can change this anytime.",
+	"Action.ParentUpdatesOptIn.Yes": "Yes, send emails",
+	"Action.ParentUpdatesOptIn.Skip": "Not now",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

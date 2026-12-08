@@ -52,6 +52,7 @@ const useContextualParentalControlsUpsell = (
 	gameInstanceId?: string,
 	eventProperties?: Record<string, string | number | undefined>,
 	appsFlyerReferralProperties?: TAppsFlyerReferralProperties,
+	hasShownCompleteIarcRating = false,
 ): TContextualParentalControlUpsell => {
 	const { data: guacData } = useGuacPlayButtonUI();
 
@@ -70,6 +71,9 @@ const useContextualParentalControlsUpsell = (
 			eventProperties,
 			undefined,
 			appsFlyerReferralProperties,
+			undefined,
+			false,
+			hasShownCompleteIarcRating,
 		);
 	}, [
 		eventProperties,
@@ -78,6 +82,7 @@ const useContextualParentalControlsUpsell = (
 		privateServerLinkCode,
 		rootPlaceId,
 		appsFlyerReferralProperties,
+		hasShownCompleteIarcRating,
 	]);
 
 	const launchPlayButtonUpsell = useCallback(

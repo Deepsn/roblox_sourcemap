@@ -17,6 +17,7 @@ import GameCarouselContainerHeaderBase from "../../common/components/GameCarouse
 import type HomeSortHeader from "../../common/components/HomeSortHeader";
 import VariableItemWidthCarousel from "../../common/components/VariableItemWidthCarousel";
 import useSearchPillCarouselImpressionTracker from "../hooks/useSearchPillCarouselImpressionTracker";
+import { PersonalizedRecommendationsMenu } from "../../personalizedRecommendations/PersonalizedRecommendationsMenu";
 
 type TSearchPillCarouselProps = {
 	sort: TExploreApiSearchPillsSort;
@@ -94,6 +95,10 @@ const SearchPillCarousel = ({
 		[onPillClick],
 	);
 
+	// The server owns visibility: it sends the surface key only to viewers who may see the menu.
+	const personalizedRecommendationsSurfaceKey =
+		sort.topicLayoutData?.personalizedRecommendationsSurfaceKey?.trim();
+
 	const headerComponent = (
 		<GameCarouselContainerHeaderBase
 			sortTitle={sort.topic}
@@ -107,6 +112,15 @@ const SearchPillCarousel = ({
 			isSortLinkOverrideEnabled={false}
 			shouldShowSponsoredTooltip={false}
 			translate={translate}
+			trailingComponent={
+				sort.topic?.trim() && personalizedRecommendationsSurfaceKey ? (
+					<PersonalizedRecommendationsMenu
+						surfaceKey={personalizedRecommendationsSurfaceKey}
+						// The search landing page hides when the search input blurs.
+						keepFocusOnOpen
+					/>
+				) : undefined
+			}
 		/>
 	);
 

@@ -98,6 +98,7 @@ function joinMultiplayerGame(
 	joinData,
 	referredByPlayerId,
 	isEarlyTesting,
+	showedMaturityRating,
 ) {
 	let params = {
 		placeId,
@@ -109,6 +110,9 @@ function joinMultiplayerGame(
 
 	if (isEarlyTesting === true) {
 		params.isEarlyTesting = "true";
+	}
+	if (showedMaturityRating === true) {
+		params.showedMaturityRating = "true";
 	}
 
 	if (gameLauncher.gameLaunchInterface.isJoinAttemptIdEnabled) {

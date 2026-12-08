@@ -196,6 +196,8 @@ export type TPlayButtonProps = {
 	hideIcon?: boolean;
 	analyticsCallback?: () => void;
 	pageContext: TPlayButtonPageContext;
+	// Set true when the caller has already shown the complete IARC rating before launch.
+	hasShownCompleteIarcRating?: boolean;
 };
 
 // Uses the host's QueryClientProvider, like usePlayabilityStatus, which every host already calls.
@@ -217,6 +219,7 @@ export const PlayButton = ({
 	hideIcon = false,
 	analyticsCallback = undefined,
 	pageContext,
+	hasShownCompleteIarcRating = false,
 }: TPlayButtonProps): React.JSX.Element => {
 	const [isExperienceVoiceEnabled, setIsExperienceVoiceEnabled] = useState<
 		boolean | undefined
@@ -312,6 +315,9 @@ export const PlayButton = ({
 			eventProperties,
 			joinData,
 			appsFlyerReferralProperties,
+			undefined,
+			false,
+			hasShownCompleteIarcRating,
 		);
 	}, [
 		placeId,
@@ -321,6 +327,7 @@ export const PlayButton = ({
 		rootPlaceId,
 		privateServerLinkCode,
 		gameInstanceId,
+		hasShownCompleteIarcRating,
 	]);
 
 	const { doGameLaunchWithPlayableUxTreatment, playableUxTreatmentModal } =
@@ -408,7 +415,11 @@ export const PlayButton = ({
 							if (isMobileWebSignupEnabled) {
 								launchSignup(placeId);
 							} else {
-								launchLogin(placeId, appsFlyerReferralProperties);
+								launchLogin(
+									placeId,
+									appsFlyerReferralProperties,
+									hasShownCompleteIarcRating,
+								);
 							}
 						}
 					}
@@ -459,6 +470,8 @@ export type TDefaultPlayButtonProps = {
 	>;
 	pageContext: TPlayButtonPageContext;
 	playOnWebVariant?: TPlayOnWebVariant;
+	// Set true when the caller has already shown the complete IARC rating before launch.
+	hasShownCompleteIarcRating?: boolean;
 };
 
 export const DefaultPlayButton = ({
@@ -487,6 +500,7 @@ export const DefaultPlayButton = ({
 	playabilityStatusCtaOverrides,
 	pageContext,
 	playOnWebVariant = PlayOnWebVariant.None,
+	hasShownCompleteIarcRating = false,
 }: TDefaultPlayButtonProps): React.JSX.Element => {
 	// Share the purchase button's product-data loading (react-query dedupes the
 	// fetch) so the secondary button is withheld until the purchase button is ready,
@@ -522,6 +536,7 @@ export const DefaultPlayButton = ({
 					pageContext={pageContext}
 					eventProperties={eventProperties}
 					appsFlyerReferralProperties={appsFlyerReferralProperties}
+					hasShownCompleteIarcRating={hasShownCompleteIarcRating}
 				/>
 			),
 		},
@@ -537,6 +552,7 @@ export const DefaultPlayButton = ({
 					gameInstanceId={gameInstanceId}
 					eventProperties={eventProperties}
 					appsFlyerReferralProperties={appsFlyerReferralProperties}
+					hasShownCompleteIarcRating={hasShownCompleteIarcRating}
 				/>
 			),
 		},
@@ -554,6 +570,7 @@ export const DefaultPlayButton = ({
 					wasmJoinId={wasmJoinId}
 					playOnWebVariant={PlayOnWebVariant.TwoButton}
 					pageContext={pageContext}
+					hasShownCompleteIarcRating={hasShownCompleteIarcRating}
 				/>
 			),
 		},
@@ -586,6 +603,7 @@ export const DefaultPlayButton = ({
 					buttonClassName={buttonClassName}
 					iconClassName={iconClassName}
 					pageContext={pageContext}
+					hasShownCompleteIarcRating={hasShownCompleteIarcRating}
 				/>
 			);
 			break;
@@ -622,6 +640,7 @@ export const DefaultPlayButton = ({
 							wasmJoinId={wasmJoinId}
 							playOnWebVariant={PlayOnWebVariant.OneButton}
 							pageContext={pageContext}
+							hasShownCompleteIarcRating={hasShownCompleteIarcRating}
 						/>
 					);
 					break;
@@ -643,6 +662,7 @@ export const DefaultPlayButton = ({
 					buttonClassName={buttonClassName}
 					iconClassName={iconClassName}
 					pageContext={pageContext}
+					hasShownCompleteIarcRating={hasShownCompleteIarcRating}
 				/>
 			);
 			break;
@@ -725,6 +745,7 @@ export const DefaultPlayButton = ({
 						eventProperties={eventProperties}
 						appsFlyerReferralProperties={appsFlyerReferralProperties}
 						pageContext={pageContext}
+						hasShownCompleteIarcRating={hasShownCompleteIarcRating}
 					/>
 				);
 				break;

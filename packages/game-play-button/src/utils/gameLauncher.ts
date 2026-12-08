@@ -13,14 +13,9 @@ import {
 	type GameLauncher,
 } from "@rbx/www-common/game-launch";
 
-type EventStreamProperties = Parameters<typeof launchLegacyGame>[1];
+export { isJoinAttemptIdEnabled } from "@rbx/www-common/game-launch";
 
-// The Next.js host (NavLayout) registers the shared launcher; .NET pages use window.Roblox.GameLauncher.
-// The shared launcher always sends join attempt ids, like .NET's protocol handler.
-export const isJoinAttemptIdEnabled = (): boolean =>
-	getGameLauncher() != null ||
-	// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- window.Roblox is absent on Next.js
-	(window.Roblox?.GameLauncher?.isJoinAttemptIdEnabled() ?? false);
+type EventStreamProperties = Parameters<typeof launchLegacyGame>[1];
 
 // Same events and launcher calls as @rbx/core-scripts/game launchGame with join attempt ids on.
 // As on .NET, guests are stopped after the events: the launcher's host shows the sign-up dialog.
@@ -39,6 +34,7 @@ const launchSharedGame = (
 		privateServerLinkCode,
 		referredByPlayerId,
 		isEarlyTesting,
+		showedMaturityRating,
 	} = playGameProperties;
 	if (placeId == null) {
 		return undefined;
@@ -98,6 +94,7 @@ const launchSharedGame = (
 			eventId: joinData?.eventId,
 			referredByPlayerId,
 			isEarlyTesting: isEarlyTesting === true ? "true" : undefined,
+			showedMaturityRating: showedMaturityRating === true ? "true" : undefined,
 		}),
 	);
 };

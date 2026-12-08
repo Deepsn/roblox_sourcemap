@@ -20,6 +20,7 @@ export type TDemoButtonProps = {
 	gameInstanceId?: string;
 	eventProperties?: Record<string, string | number | undefined>;
 	appsFlyerReferralProperties?: TAppsFlyerReferralProperties;
+	hasShownCompleteIarcRating?: boolean;
 };
 
 export const DemoButton = ({
@@ -30,6 +31,7 @@ export const DemoButton = ({
 	gameInstanceId,
 	eventProperties,
 	appsFlyerReferralProperties,
+	hasShownCompleteIarcRating = false,
 }: TDemoButtonProps): React.JSX.Element => {
 	const translate = usePlayButtonTranslate();
 	const handlePlayDemo = useCallback(
@@ -51,6 +53,8 @@ export const DemoButton = ({
 				joinData,
 				appsFlyerReferralProperties,
 				demoPlayActionType,
+				false,
+				hasShownCompleteIarcRating,
 			);
 		},
 		[
@@ -61,6 +65,7 @@ export const DemoButton = ({
 			gameInstanceId,
 			eventProperties,
 			appsFlyerReferralProperties,
+			hasShownCompleteIarcRating,
 		],
 	);
 
