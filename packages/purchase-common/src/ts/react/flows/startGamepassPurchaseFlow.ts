@@ -1,6 +1,6 @@
 import React from "react";
 import { render, unmountComponentAtNode } from "react-dom";
-import { Thumbnail2d } from "@rbx/www-common/components/thumbnail";
+import { Thumbnail2d } from "@rbx/thumbnail-common";
 import { ASSET_TYPE_ENUM } from "../../core/services/itemPurchaseUpsellService/constants/upsellConstants";
 import createItemPurchase from "../itemPurchase/factories/createItemPurchase";
 import GamepassItemPurchaseWrapper from "../components/GamepassItemPurchaseWrapper";

@@ -1,6 +1,6 @@
 import React from "react";
 import { Button, ProgressCircle } from "@rbx/foundation-ui";
-import { Thumbnail2d } from "@rbx/www-common/components/thumbnail";
+import { Thumbnail2d } from "@rbx/thumbnail-common";
 import { paymentFlowAnalyticsService } from "@rbx/payments/payments-flow-analytics";
 import createItemPurchase from "../factories/createItemPurchase";
 import itemPurchaseConstants from "../constants/itemPurchaseConstants";

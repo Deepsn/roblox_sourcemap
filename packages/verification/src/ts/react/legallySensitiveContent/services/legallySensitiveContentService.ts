@@ -577,6 +577,18 @@ export const useTranslatedLegallySensitiveContentAndActions = (
 						),
 					},
 				};
+			case ConsentName.parentUpdatesOptInGeneralMarketing: {
+				const constants =
+					legallySensitiveContentConstants.parentUpdatesOptInGeneralMarketing;
+				return {
+					wordsOfConsent: {
+						title: translate(constants.titleTranslationKey),
+						description: translate(constants.descriptionTranslationKey),
+						yesOption: translate(constants.yesOptionTranslationKey),
+						skipOption: translate(constants.skipOptionTranslationKey),
+					},
+				};
+			}
 			default:
 				return undefined as unknown as TLegallySensitiveData;
 		}

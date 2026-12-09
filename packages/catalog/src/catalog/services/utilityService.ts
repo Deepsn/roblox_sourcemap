@@ -1,4 +1,4 @@
-import { concatTexts } from "core-utilities";
+import { concat } from "@rbx/core-scripts/format/string";
 import type { TranslateFunction } from "react-utilities";
 import { ItemCardUtils } from "react-style-guide";
 import { AxiosError } from "axios";
@@ -33,6 +33,8 @@ import {
 import { SearchOptionsData } from "../hooks/searchOptions/searchOptions.types";
 import { taxonomyContains } from "../utils/taxonomyUtils";
 
+export type UrlHistoryMode = "push" | "replace";
+
 class UtilityService {
 	static buildItemDetailsUrl(item: ItemWithDetails): string {
 		const { itemType, id } = item;
@@ -52,7 +54,7 @@ class UtilityService {
 		const { creatorName, creatorType, creatorTargetId } = item;
 		return userTypes.user === creatorType &&
 			robloxSystemUserId !== creatorTargetId
-			? concatTexts.concat(["", creatorName])
+			? concat(["", creatorName])
 			: creatorName;
 	}
 
@@ -264,6 +266,7 @@ class UtilityService {
 	static appendQueryParamsToUrl(
 		queryParams: QueryParams,
 		setCurrentUrl: (newUrl: string) => void,
+		historyMode: UrlHistoryMode = "push",
 	): void {
 		const url = new URL(window.location.href);
 
@@ -299,12 +302,12 @@ class UtilityService {
 		const currentUrl = window.location.href;
 
 		if (newUrl !== currentUrl) {
-			// Use history.pushState to update the URL without reloading the page
-			window.history.pushState(
-				{ ...window.history.state, path: newUrl },
-				"",
-				newUrl,
-			);
+			const state = { ...window.history.state, path: newUrl };
+			if (historyMode === "replace") {
+				window.history.replaceState(state, "", newUrl);
+			} else {
+				window.history.pushState(state, "", newUrl);
+			}
 
 			setCurrentUrl(newUrl);
 		}

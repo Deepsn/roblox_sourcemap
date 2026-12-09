@@ -1,5 +1,5 @@
-import { httpService } from "core-utilities";
-import { ItemDetailsHydrationService } from "@rbx/legacy-webapp-types/Roblox";
+import { get } from "@rbx/core-scripts/http";
+import { getItemDetails } from "@rbx/catalog/itemDetailsHydrationService/services/itemDetailsHydrationService";
 import { userId } from "@rbx/core-scripts/meta/user";
 import { EnvironmentUrls } from "@rbx/environment-urls";
 import { trackError } from "../../observability";
@@ -80,11 +80,7 @@ async function fetchItemDetails(
 		itemType: i.itemType,
 	}));
 
-	const res = await ItemDetailsHydrationService.getItemDetails(
-		itemsBody,
-		false,
-		true,
-	);
+	const res = await getItemDetails(itemsBody, false, true);
 	if (res) {
 		return res.map(standardizeItemDetailsFromHydratedItemDetails);
 	}
@@ -128,7 +124,7 @@ export async function fetchCartItemDetails(
 }
 
 export async function fetchItemOwnership(item: TCartItem): Promise<boolean> {
-	const res = await httpService.get<boolean>(
+	const res = await get<boolean>(
 		urlConfigs.isItemOwned(
 			userId(),
 			isBundle(item) ? "Bundle" : "Asset",
@@ -148,7 +144,7 @@ export async function getCollectibleResellers(
 }> {
 	if (!itemId || !collectibleItemId)
 		return { itemId, collectibleItemId, resellers: [] };
-	const result = await httpService.get<TCollectibleResellers>({
+	const result = await get<TCollectibleResellers>({
 		url: `${EnvironmentUrls.apiGatewayUrl}/marketplace-sales/v1/item/${collectibleItemId}/resellers?limit=30`,
 		retryable: true,
 		withCredentials: true,
@@ -190,7 +186,7 @@ export async function fetchCurrentUserBalance(): Promise<number | null> {
 		url: `${economyApi}/v1/users/${userId()}/currency`,
 		withCredentials: true,
 	};
-	const res = await httpService.get<{ robux?: number }>(urlConf);
+	const res = await get<{ robux?: number }>(urlConf);
 
 	if (res.status === 200) {
 		return res?.data?.robux ?? null;

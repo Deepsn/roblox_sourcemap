@@ -9,7 +9,7 @@ import { paymentFlowAnalyticsService } from "@rbx/payments/payments-flow-analyti
 import * as AccountIntegrityChallengeService from "@rbx/account-security/challenge/runtime";
 import { generateRandomUuid } from "@rbx/core-lib/uuid";
 import { fireEvent } from "@rbx/www-common/event-tracker";
-import { toPurchasableRentalOptionDays } from "@rbx/www-common/timed-option-purchases";
+import { toPurchasableRentalOptionDays } from "@rbx/marketplace-common/timed-option-purchases";
 import { userId, isAuthenticated } from "../../utils/currentUser";
 import { getMetaData } from "../util/itemPurchaseUtil";
 import getSubscriptionProductInfoForModal from "../../utils/getSubscriptionProductInfoForModal";

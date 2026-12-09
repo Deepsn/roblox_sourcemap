@@ -1,4 +1,4 @@
-import { pageName } from "core-utilities";
+import { PageNameProvider } from "@rbx/core-scripts/util/page-name";
 import { EventStream } from "@rbx/legacy-webapp-types/Roblox";
 import catalogConstants from "../constants/catalogConstants";
 
@@ -27,7 +27,7 @@ export class EventServiceDefault {
 					suggestions,
 					kwd,
 					previouskwd,
-					page: pageName.PageNameProvider.getInternalPageName(),
+					page: PageNameProvider.getInternalPageName(),
 					searchBox: catalogConstants.autocompleteSuggestionEventData.searchBox,
 					locale,
 					searchType:
@@ -68,7 +68,7 @@ export class EventServiceDefault {
 				catalogConstants.autocompleteSuggestionEventData.searchType,
 				{
 					autoCompleteFlag,
-					previousPage: pageName.PageNameProvider.getInternalPageName(),
+					previousPage: PageNameProvider.getInternalPageName(),
 				},
 				EventStream.TargetTypes.WWW,
 			);
@@ -84,7 +84,7 @@ export class EventServiceDefault {
 					kwd,
 					searchType:
 						catalogConstants.autocompleteSuggestionEventData.searchType,
-					page: pageName.PageNameProvider.getInternalPageName(),
+					page: PageNameProvider.getInternalPageName(),
 				},
 				EventStream.TargetTypes.WWW,
 			);

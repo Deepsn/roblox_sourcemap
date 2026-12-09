@@ -58,7 +58,7 @@ export function useUrlParameterCleanup({
 			if (categoryResult.shouldRedirectToHome) {
 				// Clear all parameters and redirect to clean home page
 				// eslint-disable-next-line @typescript-eslint/no-unsafe-call
-				UtilityService.appendQueryParamsToUrl({}, setCurrentUrl);
+				UtilityService.appendQueryParamsToUrl({}, setCurrentUrl, "replace");
 				return;
 			}
 
@@ -90,7 +90,11 @@ export function useUrlParameterCleanup({
 				hasCaseMismatchParams
 			) {
 				// eslint-disable-next-line @typescript-eslint/no-unsafe-call
-				UtilityService.appendQueryParamsToUrl(filteredParams, setCurrentUrl);
+				UtilityService.appendQueryParamsToUrl(
+					filteredParams,
+					setCurrentUrl,
+					"replace",
+				);
 			}
 		}
 	}, [searchOptions, setCurrentUrl]);

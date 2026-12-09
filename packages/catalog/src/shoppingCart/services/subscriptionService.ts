@@ -1,4 +1,4 @@
-import { httpService } from "core-utilities";
+import { get } from "@rbx/core-scripts/http";
 import urlConfigs from "../constants/urlConfigs";
 import {
 	TSubscriptionProductsResponse,
@@ -42,7 +42,7 @@ export async function fetchSubscriptionStatus(): Promise<TSubscriptionStatus> {
 	}
 
 	try {
-		const response = await httpService.get<TSubscriptionProductsResponse>(
+		const response = await get<TSubscriptionProductsResponse>(
 			urlConfigs.subscriptionProducts,
 		);
 

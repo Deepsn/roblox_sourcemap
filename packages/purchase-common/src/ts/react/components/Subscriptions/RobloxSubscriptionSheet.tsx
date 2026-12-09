@@ -1,4 +1,5 @@
 import React from "react";
+import environmentUrls from "@rbx/environment-urls";
 import { getFreeTrialDisplay } from "@rbx/payments/services/subscriptions";
 import { getDeviceMeta } from "@rbx/core-scripts/meta/device";
 import { translateHtml } from "@rbx/translation-utils";
@@ -30,7 +31,7 @@ type RobloxSubscriptionSheetProps = {
 	trackSubscriptionButtonClick?: () => void;
 };
 
-const SUBSCRIPTION_TERMS_URL = "https://www.roblox.com/info/terms";
+const SUBSCRIPTION_TERMS_URL = `${environmentUrls.websiteUrl}/info/terms`;
 
 /** Module scope so the reference is stable for `translateHtml` (see react/no-unstable-nested-components). */
 function renderSubscriptionTermsLink(children: React.ReactNode) {

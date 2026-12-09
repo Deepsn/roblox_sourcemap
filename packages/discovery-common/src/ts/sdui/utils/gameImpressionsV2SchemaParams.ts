@@ -1,3 +1,5 @@
+import { pickParamsInSchema } from "@rbx/sdui-core";
+
 /**
  * Transport parameter names declared by `GameImpressionsV2Event` via
  * `(event.json).parameter_name` in proto-schemas
@@ -65,14 +67,8 @@ export const filterGameImpressionsToV2Schema = <
 	T extends Record<string, unknown>,
 >(
 	params: T,
-): Partial<T> => {
-	const filtered: Record<string, unknown> = {};
-
-	Object.entries(params).forEach(([key, value]) => {
-		if (value !== undefined && GAME_IMPRESSIONS_V2_PARAMETER_NAMES.has(key)) {
-			filtered[key] = value;
-		}
-	});
-
-	return filtered as Partial<T>;
-};
+): Partial<T> =>
+	pickParamsInSchema<unknown>(
+		params,
+		GAME_IMPRESSIONS_V2_PARAMETER_NAMES,
+	) as Partial<T>;

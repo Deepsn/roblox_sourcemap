@@ -1,5 +1,5 @@
 import { localStorageService } from "core-roblox-utilities";
-import { seoName } from "core-utilities";
+import { formatSeoName } from "@rbx/core-scripts/format/string";
 import { TDetailEntry } from "@rbx/legacy-webapp-types/Roblox";
 import {
 	isAuthenticated,
@@ -7,7 +7,7 @@ import {
 	userId,
 } from "@rbx/core-scripts/meta/user";
 import { EnvironmentUrls } from "@rbx/environment-urls";
-import { TIMED_OPTION_PURCHASES_ENABLED } from "@rbx/www-common/timed-option-purchases";
+import { TIMED_OPTION_PURCHASES_ENABLED } from "@rbx/marketplace-common/timed-option-purchases";
 import { TDiscountInformation } from "../../itemDetailsHydrationService/constants/itemDetailsHydrationConstants";
 import {
 	TCartState,
@@ -485,5 +485,5 @@ export const getItemLink = (
 	if (checkIfBundle(itemType)) {
 		urlType = urlConfigs.bundleRootUrlTemplate;
 	}
-	return `${EnvironmentUrls.websiteUrl}/${urlType}/${itemId}/${seoName.formatSeoName(itemName)}`;
+	return `${EnvironmentUrls.websiteUrl}/${urlType}/${itemId}/${formatSeoName(itemName)}`;
 };

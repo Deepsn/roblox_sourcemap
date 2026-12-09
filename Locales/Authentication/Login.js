@@ -295,11 +295,14 @@ Roblox.LangDynamic["Authentication.Login"] = {
 	"Description.SsoLinkMultiple":
 		"We found multiple Roblox accounts that use this email. Choose one to link with {provider} so you can sign in faster, or create a new account.",
 	"Message.SsoProviderLinked": "You can now sign in with {provider}",
+	"Action.Passkey": "Passkey",
 	"Description.ChooseSignInMethod": "Choose a way to sign in to {username}.",
 	"Description.EnterPassword": "Enter the password for {username}.",
 	"Authentication.Login.Header.SignInToAddProvider":
 		"Sign in to add {provider}",
 	"Header.SignInToAddProvider": "Sign in to add {provider}",
+	"Action.ViewMoreOptions": "View more options",
+	"Heading.MoreOptionsToSignIn": "More options to sign in",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&
