@@ -621,6 +621,7 @@ Roblox.LangDynamic["Feature.NotApproved"] = {
 	"Label.AbuseType.IPViolation.NoteV2":
 		"Your content has been removed due to a copyright takedown notice. Please see more information in your Roblox or verified email inbox, including how to submit an appeal.",
 	"Label.Sublabel.UnsafeChatBehavior": "Unsafe Chat Behavior",
+	"Label.AbuseType.CheatAndExploits.V2": "Cheating",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

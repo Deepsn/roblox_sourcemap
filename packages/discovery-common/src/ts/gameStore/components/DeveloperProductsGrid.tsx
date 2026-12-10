@@ -47,7 +47,7 @@ const DeveloperProductsGrid = ({
 						sellerId={gameDetails.creator.id}
 						translate={translate}
 						universeId={gameDetails.id}
-						key={product.targetId}
+						key={product.productId}
 					/>
 				))}
 			</ul>

@@ -2847,10 +2847,12 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"Label.WhoCanSeeMyFriendsList": "Friend list",
 	"Label.WhoCanSeeMyPastUsernames": "Previous usernames",
 	"Label.WhoCanSeeMyAboutSection": "Bio",
-	"Description.ProfileVisibilityFriendList": "Who can see your friend list",
+	"Description.ProfileVisibilityFriendList":
+		"Choose who can see your friend list on your Profile",
 	"Description.ProfileVisibilityPreviousUsernames":
-		"Who can see your previous usernames",
-	"Description.ProfileVisibilityAbout": "Who can see your bio",
+		"Choose who can see your previous usernames on your Profile",
+	"Description.ProfileVisibilityAbout":
+		"Choose who can see your bio on your Profile",
 	"Heading.ProfileVisibility": "Profile visibility",
 	"Heading.PrivacyRequestAndAccountDeletion": "Account data & deletion",
 	"Feature.AccountSettings.Heading.ContentPersonalization":
@@ -2939,6 +2941,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"ScopeType.ExtendedServices": "your Extended Services billing",
 	"ScopeType.UniverseLocalization": "your experience localization",
 	"ScopeType.Badge": "your badges",
+	"Label.AutomaticTranslationsExperienceContentOnly": "Experience content only",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

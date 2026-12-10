@@ -242,6 +242,13 @@ Roblox.LangDynamic["Feature.VerificationUpsell"] = {
 	AgeCheckUpsellBannerM2: "Get the full Roblox experience with an age check.",
 	"Label.PlayAndChatWithPeopleYourAge": "Play and chat with people your age",
 	"Label.AgeCheckOnlyTakesAMoment": "An age check only takes a moment.",
+	"Heading.FinishAccountSetupSentenceCase": "Finish account setup",
+	"Action.SendCode": "Send code",
+	"Action.SignOut": "Sign out",
+	"Description.LogoutEmailUpsellBody":
+		"Add an email so you can get back into your account if you forget your password. If you sign out without one, you may lose your game progress, items, and Robux.",
+	"Heading.CheckYourEmailSentenceCase": "Check your email",
+	"Action.ChangeEmailSentenceCase": "Change email",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&
