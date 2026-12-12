@@ -99,6 +99,7 @@ export const ContentNode = ({
 		case "inExpUserSelection":
 		case "inExpSceneSelection":
 		case "inExpConfirmation":
+		case "tabList":
 			throw new Error(`Node type "${node.type}" is not supported on web`);
 		default: {
 			// Exhaustive check

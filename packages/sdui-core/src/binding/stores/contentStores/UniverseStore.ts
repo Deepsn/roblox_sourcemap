@@ -1,3 +1,4 @@
+import { GAME_ICON_SIZE } from "../../../consts/gameIconSizes";
 import type { EntityData, TranslateFunction } from "../../../types";
 import { EntityStore, type DerivedFieldComputers } from "../EntityStore";
 
@@ -130,9 +131,9 @@ function createUniverseDerivedFields(
 ): DerivedFieldComputers<UniverseData, UniverseDerivedFields> {
 	return {
 		icon: (universeData, entityId) =>
-			gameIconUrl(universeIconId(universeData, entityId), 150),
+			gameIconUrl(universeIconId(universeData, entityId), GAME_ICON_SIZE.small),
 		largeIcon: (universeData, entityId) =>
-			gameIconUrl(universeIconId(universeData, entityId), 512),
+			gameIconUrl(universeIconId(universeData, entityId), GAME_ICON_SIZE.large),
 		ratingTextNoPercent: (universeData) =>
 			ratingText(universeData, "number", translate),
 		rating_text_no_percent: (universeData) =>

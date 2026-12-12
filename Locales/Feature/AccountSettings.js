@@ -285,7 +285,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"Action.Dialog.No": "No",
 	"Action.Dialog.Success": "OK",
 	"Action.Dialog.AddEmail": "Add email",
-	"Action.Dialog.VerifyEmailPrimary": "Verify Email",
+	"Action.Dialog.VerifyEmailPrimary": "Verify email",
 	"Action.Dialog.VerifyEmailOk": "OK",
 	"Action.Dialog.VerifyEmailRetry": "Retry",
 	"Action.Dialog.PinCreate": "Add",
@@ -330,7 +330,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"Response.Dialog.DefaultErrorTitle": "Error occured",
 	"Response.Dialog.DefaultErrorMessage":
 		"Something went wrong, please try again later.",
-	"Response.Dialog.DefaultSuccessMessage": "Saved Successfully!",
+	"Response.Dialog.DefaultSuccessMessage": "Saved successfully!",
 	"Response.Dialog.SignoutSessionsConfirmation":
 		"You have been signed out of all other sessions.",
 	"Response.Dialog.SignoutSessionFailed":
@@ -1311,8 +1311,8 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"ErrorMessage.AgedUpNameInappropriate": "Name is not appropriate for Roblox",
 	"ErrorMessage.AgedUpNameHasChanged":
 		"Your Name has already been changed in the past 7 days",
-	"Heading.ManageYourPasskeys": "Manage Your Passkeys",
-	"Action.AddPasskey": "Add Passkey",
+	"Heading.ManageYourPasskeys": "Manage your passkeys",
+	"Action.AddPasskey": "Add passkey",
 	"Action.ManageAddSecurityKey": "Add Security Key",
 	"Heading.ManageYourSecurityKeys": "Manage Your Security Keys",
 	"Description.Subscriptions.NoActive":
@@ -1321,11 +1321,11 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"Description.DeviceNotCompatible":
 		"This device isn't compatible with passkeys.",
 	"Heading.RemoveSecurityKey": "Remove Security Key",
-	"Heading.RemovePasskey": "Remove Passkey",
+	"Heading.RemovePasskey": "Remove passkey",
 	"Description.PasskeyDeletionWarning":
 		"You won’t be able to log in to Roblox with this passkey anymore.",
 	"Description.PasskeyMayStillAppear":
-		"Until you remove this passkey from your browser, device, or password manager, you may still see it as an sign-in option.",
+		"Until you remove this passkey from your browser, device, or password manager, you may still see it as a sign-in option.",
 	"Description.CameraPrivacy":
 		"Roblox won’t receive or store any video or personal info captured from your camera",
 	"Action.TryAgain": "Try Again",
@@ -1357,7 +1357,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"Label.EnableChatWithVoiceV2": "Enable chat with voice",
 	"Description.PasskeysSecurityWarning":
 		"Passkeys are the most secure and easy way to log in to your Roblox account. For security, only set up passkeys on your personal devices.",
-	"Heading.AddAPasskey": "Add a Passkey",
+	"Heading.AddAPasskey": "Add a passkey",
 	"Label.Subscriptions.ApplePayment": "Apple",
 	"Label.Subscriptions.GooglePayment": "Google",
 	"Label.Subscriptions.DesktopPayment": "Credit/Debit Card",
@@ -2499,7 +2499,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"Label.ZeroStateFriends": "No friends to show",
 	"Label.AddTrustedFriend": "add {displayName} as a trusted friend",
 	"Description.Dialog.ChangeEmailWarningPrivacyPolicy":
-		"The account email will not change until the new email has been verified. {linkStart}Privacy policy.{linkEnd}",
+		"The account email will not change until the new email has been verified. {linkStart}Privacy Policy{linkEnd}.",
 	"Description.AddParentRecoveryEmailPrivacyPolicy":
 		"Your parent may receive emails related to account recovery, security and payments. {linkStart}Privacy policy.{linkEnd}",
 	"Description.ChangeParentalRecoveryEmailPrivacyPolicy":
@@ -2675,7 +2675,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"Label.RobuxTransferDailyLimit": "robux transfer daily limit",
 	"Label.RobuxTransferMonthlyLimit": "robux transfer monthly limit",
 	"Response.PasskeyRenamedSuccessfully": "Passkey renamed successfully.",
-	"Heading.RenamePasskey": "Rename Passkey",
+	"Heading.RenamePasskey": "Rename passkey",
 	"Heading.RenameSecurityKey": "Rename Security Key",
 	"Action.Rename": "Rename",
 	"Description.SecurityKey.RenameKey":

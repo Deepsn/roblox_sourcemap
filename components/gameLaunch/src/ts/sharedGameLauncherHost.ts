@@ -7,6 +7,7 @@ import type {
 	GameLaunchHost,
 	LaunchDialogParams,
 } from "@rbx/www-common/game-launch";
+import { registerInstallStatusTelemetry } from "@rbx/www-common/install-status";
 
 // ProtocolHandlerClientInterface fields; the flags come from data-* attributes, so they're unchecked.
 export type ClientInterfaceState = {
@@ -28,7 +29,7 @@ export type SharedGameLauncherDeps = {
 	openProtocolUrl: (url: string) => void;
 };
 
-export const createSharedGameLauncherHost = ({
+const createHost = ({
 	state,
 	getPlaceLauncherBaseUrl,
 	triggerEvent,
@@ -77,3 +78,11 @@ export const createSharedGameLauncherHost = ({
 		openProtocolUrl(url);
 	},
 });
+
+export const createSharedGameLauncherHost = (
+	deps: SharedGameLauncherDeps,
+): GameLaunchHost => {
+	// The launch observer in this bundle reports through it. Registering never throws.
+	registerInstallStatusTelemetry("dotnet");
+	return createHost(deps);
+};

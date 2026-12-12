@@ -79,8 +79,11 @@ function sendPlayGameClickedEvent(
 	actionType?: string,
 	context = playGameClickedEventContext,
 ): TEventProperties {
-	const { getPlayOnWeb: _getPlayOnWeb, ...joinDataEventProperties } =
-		joinDataProperties;
+	const {
+		getPlayOnWeb: _getPlayOnWeb,
+		offersDownload: _offersDownload,
+		...joinDataEventProperties
+	} = joinDataProperties;
 	const mergedProperties: TEventProperties = {
 		placeId,
 		...eventProperties,

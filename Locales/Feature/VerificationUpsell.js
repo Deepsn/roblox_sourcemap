@@ -68,7 +68,7 @@ Roblox.LangDynamic["Feature.VerificationUpsell"] = {
 	"Action.LogoutWithRisk": "Accept Risk of Losing Account and Log Out",
 	"Response.TooManyAttemptsTryAgainLater":
 		"Too many attempts. Please try again later.",
-	"Action.AddPhoneNumber": "Add Phone Number",
+	"Action.AddPhoneNumber": "Add phone number",
 	"Description.VerificationCodeSmsFeesMayApply":
 		"You will receive a one-time verification code via WhatsApp or SMS. Message and data rates may apply.",
 	"Label.PhoneNumber": "Phone number",
@@ -123,8 +123,8 @@ Roblox.LangDynamic["Feature.VerificationUpsell"] = {
 	"Label.Dialog.EditPhoneCurrentNumber": "Current Number:",
 	"Description.Dialog.EditPhoneWarning":
 		"The phone number will not change until the new phone number has been verified.",
-	"Action.Dialog.EditPhonePrimary": "Edit Phone",
-	"Action.Dialog.EditPhoneSecondary": "Remove Phone Number",
+	"Action.Dialog.EditPhonePrimary": "Edit phone number",
+	"Action.Dialog.EditPhoneSecondary": "Remove phone number",
 	"Heading.Dialog.RemovePhone": "Remove Phone",
 	"Action.Dialog.RemovePhonePrimary": "Remove",
 	"Action.Dialog.RemovePhoneSecondary": "Cancel",

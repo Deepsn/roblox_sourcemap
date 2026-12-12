@@ -124,6 +124,7 @@ function joinMultiplayerGame(
 			gameLauncher.gameLaunchInterface.joinMultiplayerGame(
 				guestCheckedParams,
 				joinData?.getPlayOnWeb,
+				joinData?.offersDownload,
 			),
 	);
 	return deferred;
@@ -151,6 +152,7 @@ function joinGameInstance(
 	joinAttemptOrigin,
 	referredByPlayerId,
 	getPlayOnWeb,
+	offersDownload,
 ) {
 	let params = {
 		placeId,
@@ -168,6 +170,7 @@ function joinGameInstance(
 			gameLauncher.gameLaunchInterface.joinGameInstance(
 				guestCheckedParams,
 				getPlayOnWeb,
+				offersDownload,
 			),
 	);
 	return deferred;
@@ -180,6 +183,7 @@ async function joinPrivateGame(
 	joinAttemptId,
 	joinAttemptOrigin,
 	getPlayOnWeb,
+	offersDownload,
 ) {
 	await gameLauncher.initialized;
 	let params = {
@@ -195,6 +199,7 @@ async function joinPrivateGame(
 	const deferred = gameLauncher.gameLaunchInterface.joinPrivateGame(
 		params,
 		getPlayOnWeb,
+		offersDownload,
 	);
 	return deferred;
 }

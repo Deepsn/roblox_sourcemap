@@ -80,6 +80,7 @@ const WasmRedirectFlow = (): React.JSX.Element | null => {
 				wasmJoinId,
 				joinData,
 				eventContext: wasmRedirectDialogClickEventContext,
+				source: "wasmRedirectDialog",
 			},
 			EventContext.GameDetail,
 		);

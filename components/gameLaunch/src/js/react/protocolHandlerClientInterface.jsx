@@ -149,6 +149,7 @@ function showDialog(gameLaunchParams, launchGame) {
 					}}
 					launchGame={async () => await launchGame()}
 					getPlayOnWeb={gameLaunchParams?.getPlayOnWeb}
+					offersDownload={gameLaunchParams?.offersDownload === true}
 					unmount={unmount}
 				/>
 			</QueryClientProvider>
