@@ -238,7 +238,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"Description.RenevalFromWebsiteOnly":
 		"Note: If you would like to cancel your renewal membership, please log in from the website.",
 	"Description.Dialog.ChangeUsernamePageText":
-		"Change username for {robuxIcon} {price}?",
+		"Change username for {price} {robuxIcon}?",
 	"Description.Dialog.ChangeUsernameTitle": "Change Username",
 	"Description.SuccessDialogMessage": "Saved Successfully!",
 	"Description.Dialog.ChangeEmailConfirmation":
@@ -301,7 +301,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 		"All settings are locked. To edit, please unlock with your PIN",
 	"Label.ToolTip.PinUnlocked": "Click to lock your Settings page",
 	"Label.Dialog.VerifyPassword": "Verify Account Password",
-	"Label.Dialog.EmailRequired": "Email Required",
+	"Label.Dialog.EmailRequired": "Email required",
 	"Label.Dialog.EmailAddressChanged": "Email Address Changed",
 	"Label.Dialog.AddEmailUnder13": "Add Parent's Email",
 	"Label.Dialog.ChangeEmailUnder13": "Change Parent's Email",
@@ -1292,7 +1292,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 		"Important: Your display name can only be changed once every 7 days",
 	"ErrorMessage.NameTooShort": "Display name should have at least 3 characters",
 	"Label.AgedUpDisplayName": "Name:",
-	"Label.AgedUpConfigureDN": "Change Name",
+	"Label.AgedUpConfigureDN": "Change name",
 	"Description.AgedUpDisplayNameLabel":
 		"This is how you will appear to others on Roblox. Choose a name your friends will recognize you by, such as your real name.",
 	"ErrorMessage.NameTooLong":
@@ -1389,7 +1389,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 		"Hello,{lineBreak}{lineBreak}Your child created the account {username} on Roblox, an online entertainment platform that enables kids to imagine, create, and explore together in immersive, user-generated 3D worlds. Our platform also provides a free development tool called “Roblox Studio” that allows users to create anything they imagine, from simple drag-and-drop building experiences to complex multiplayer games. Millions of kids have used Roblox to imagine what it’s like to create the ultimate theme park, compete as a professional race car driver, star in a fashion show, or simply build a dream home and hang out with friends.{lineBreak}{lineBreak}This email is to inform you that your child has provided us with a username, date of birth, and a parent’s email address. The parent’s email address is only used for account management, password resets if the child forgets their password, and to notify parents of changes to the child’s account access. To verify your email address, please click the button below:{lineBreak}{lineBreak}{verificationLink}{lineBreak}{lineBreak}About Roblox{lineBreak}{lineBreak}Roblox is dedicated to building an enjoyable, family-friendly environment. We are constantly evolving our safety features and working with digital safety experts to ensure that all users have a safe, comfortable place to explore, chat, and collaborate on creative projects. We recommend that you visit our Parent’s Guide to help yourself get acquainted with our platform and find helpful tips for creating a positive experience for your kids on Roblox: {parentalPageLink}{lineBreak}{lineBreak}Roblox also offers parental controls. Parents can enable a parent PIN and change their child’s communication and chat settings. You can find these controls by visiting the security and privacy tabs in the account settings while logged into your child’s account.{lineBreak}{lineBreak}To add a parent PIN, please visit: {accountSecurityLink}{lineBreak}{lineBreak}To change chat settings, please visit: {chatPrivacyLink} {lineBreak}{lineBreak}Privacy{lineBreak}{lineBreak} You may remove your child's account by contacting customer service at {supportPageLink}. Your email will not be used for any other purpose, disclosed to third parties, or combined with any other personal information collected from your child. Please review our privacy policy for more information at {privacyPageLink}.{lineBreak}{lineBreak}Thank you,{lineBreak}{lineBreak}The Roblox Team{lineBreak}Do not reply to this email directly.{lineBreak}{robloxWebiteLink}{lineBreak}{supportPageLink}",
 	"Label.BirthdayInline": "Birthday: ",
 	"Action.ChangeBirthday": "Change Birthday",
-	"Title.UpdateBirthday": "Update Your Birthday",
+	"Title.UpdateBirthday": "Update birthday",
 	"Description.CheckingPasskeyCompatibility":
 		"Checking device compatibility for passkeys...",
 	"Description.CheckingDeviceCompatibility": "Checking device compatibility...",
@@ -2940,8 +2940,41 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 		"Update {settingName} on your child’s account",
 	"ScopeType.ExtendedServices": "your Extended Services billing",
 	"ScopeType.UniverseLocalization": "your experience localization",
+	"Label.AddMoreData": "Add more data (optional)",
+	"Label.DataGroup.StandardPacket": "Standard Packet",
+	"Heading.CreateDataRequest": "Create a new request",
+	"Description.ChooseDataToInclude": "Choose what to include.",
+	"Description.RequestAccountDataDelivery":
+		"We'll send the data to {recipientEmail} and your message inbox.",
+	"Label.DataAlwaysIncluded": "Always included",
+	"Action.SelectAll": "Select all",
+	"Description.DataNotIncludedUnlessSelected":
+		"Not included unless you select them.",
+	"Description.DataGroup.StandardPacket":
+		"Including your account details, login and device history, purchases and earnings, moderation history, and age and ID verification history.",
+	"Description.DataRequestHelpCenter":
+		"Don't see what you need? Visit our {linkStart}Help Center{linkEnd}.",
 	"ScopeType.Badge": "your badges",
+	"Description.DataGroup.ChatsMessages":
+		"Your chat messages and community wall posts.",
+	"Label.DataGroup.AccountActivity": "Account Activity",
+	"Label.DataGroup.ChatsMessages": "Chats & Messages",
+	"Description.DataGroup.AccountActivity": "Experiences you played.",
+	"Label.DataGroup.UserGeneratedContent": "User Generated Content",
+	"Description.DataGroup.UserGeneratedContent":
+		"Images, audio, video and screenshots you uploaded.",
 	"Label.AutomaticTranslationsExperienceContentOnly": "Experience content only",
+	"Label.PasskeyName": "Passkey name",
+	"Label.FriendsCountPillPlural":
+		"{numberOfFriends, plural, =1 {# friend} other {# friends}}",
+	"Label.YearsOld": "{ageInYears} years old",
+	"Label.FriendsCountPill": "{numberOfFriends} friends",
+	"Label.FriendsCountPillSingular": "{numberOfFriends} friend",
+	"Label.PerTransferLimit": "Per transfer limit",
+	"Description.FreeTransfersRemaining":
+		"You have {count} free transfers remaining.",
+	"Label.YearsOldPlural":
+		"{ageInYears, plural, =1 {# year old} other {# years old}}",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

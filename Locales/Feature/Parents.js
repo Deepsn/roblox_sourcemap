@@ -1042,6 +1042,9 @@ Roblox.LangDynamic["Feature.Parents"] = {
 		"Finish creating your parent account",
 	"Description.PendingODPUpgradeReminderChild":
 		"Your parent needs to finish creating their account. We sent them an email for that.",
+	"Heading.ConsentNoLongerValid": "Request no longer valid",
+	"Description.ConsentNoLongerValid":
+		"Your child's request is no longer valid. Go to Settings > Parental Controls to see what you can manage and what your child's age group can do.",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&
