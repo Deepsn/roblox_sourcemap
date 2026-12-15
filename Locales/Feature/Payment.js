@@ -320,6 +320,15 @@ Roblox.LangDynamic["Feature.Payment"] = {
 		"Check your billing address and try again.",
 	"Response.AddressUpdateFailed":
 		"We couldn't update your billing address. Please try again.",
+	"Action.AddPaymentMethod": "Add payment method",
+	"Action.PayAnotherWay": "Pay another way",
+	"Action.MoreOptions": "More options",
+	"Action.PayAmount": "Pay {amount}",
+	"Action.PayWith": "Pay with {method}",
+	"Heading.PaymentMethods": "Payment methods",
+	"Heading.MoreWaysToPay": "More ways to pay",
+	"Action.ContinueToCardCheckout": "Continue to card checkout",
+	"Heading.SavedPaymentMethods": "Saved payment methods",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

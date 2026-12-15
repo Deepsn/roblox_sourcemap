@@ -5,7 +5,7 @@ import {
 	Browser,
 } from "@rbx/core-scripts/util/current-browser";
 import { cachedMeetsRequiredSpec } from "@rbx/device-probe/client";
-import { getCurrentUser } from "@rbx/www-common/user";
+import { getCurrentUser } from "@rbx/www-common/user/client";
 import { getAccountSwitchingSignUpUrl } from "../constants/urlConstants";
 import type { NavLocation } from "./navLocation";
 

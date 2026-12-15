@@ -266,6 +266,7 @@ Roblox.LangDynamic["Feature.Friends"] = {
 	"Label.FriendIsPlayingExperience":
 		"{userName} is playing <b>{experienceName}</b>",
 	"Label.FriendOfUser": "Friend of {displayName}",
+	"Description.FromSharedLink": "From shared link",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

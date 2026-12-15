@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { getCurrentUser } from "@rbx/www-common/user";
+import { getCurrentUser } from "@rbx/www-common/user/client";
 import { getItem, setItem } from "@rbx/core-lib/local-storage";
 import { getQueryParam } from "@rbx/core-scripts/util/url";
 import {

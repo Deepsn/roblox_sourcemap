@@ -126,6 +126,11 @@ const DeveloperProductCard = ({
 							expectedSellerId={sellerId} // sellerId is not used in dev product purchase request
 							expectedPrice={developerProduct.priceInRobux}
 							saleLocationId={universeId}
+							requestLocationType="WebExperienceDetailsPage"
+							surface={{
+								scopeType: "web",
+								page: { pageType: "experienceDetail", universeId },
+							}}
 							showSuccessBanner={false}
 							discountInformation={toDiscountInformation(
 								developerProduct.priceInRobux,

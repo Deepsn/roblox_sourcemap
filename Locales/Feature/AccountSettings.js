@@ -2877,9 +2877,8 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"Description.AskedParentsToChangeApprovalSetting":
 		"You asked your parents to change this setting.",
 	"Heading.TransferApprovals": "Transfer approvals",
-	"Label.ApprovalNeededForEveryone": "Approval needed for everyone",
-	"Label.NoApprovalNeededForTrustedFriends":
-		"No approval needed for trusted friends",
+	"Label.ApprovalNeededForEveryone": "Always ask",
+	"Label.NoApprovalNeededForTrustedFriends": "Always allow for Trusted Friends",
 	"Description.ParentApprovesEachTransfer":
 		"Your parent approves each transfer",
 	"Description.ParentApprovesEveryRobuxTransfer":
@@ -2975,6 +2974,14 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 		"You have {count} free transfers remaining.",
 	"Label.YearsOldPlural":
 		"{ageInYears, plural, =1 {# year old} other {# years old}}",
+	"ScopeType.GroupAuditLog": "Community Audit Log",
+	"ScopeType.GroupMembership": "Community Members",
+	"ScopeType.GroupProfile": "Community Profile",
+	"ScopeType.GroupRole": "Community Roles",
+	"ScopeType.GroupSetting": "Community Settings",
+	"ScopeType.GroupSocialLink": "Community Social Links",
+	"Description.ChildSide.RobuxTransferApprovals":
+		"Your parent chooses which Robux transfers need their approval",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

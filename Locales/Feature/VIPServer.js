@@ -212,6 +212,11 @@ Roblox.LangDynamic["Feature.VIPServer"] = {
 	"Label.IncludedWithPlus": "Included with Plus",
 	"Message.PurchasePriceChangedError":
 		"The price for purchasing this private server has changed. Please refresh the page and try again.",
+	"Label.ClassmatesAllowed": "Classmates Allowed",
+	"Label.ChangeClassmatesAllowedSuccess":
+		"Successfully changed Classmates Allowed setting.",
+	"Label.ChangeClassmatesAllowedError":
+		"Unable to change Classmates Allowed setting.",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

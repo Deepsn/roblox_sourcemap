@@ -5,6 +5,7 @@ import { ASSET_TYPE_ENUM } from "../../core/services/itemPurchaseUpsellService/c
 import createItemPurchase from "../itemPurchase/factories/createItemPurchase";
 import GamepassItemPurchaseWrapper from "../components/GamepassItemPurchaseWrapper";
 import type { DiscountInformation } from "../components/discountInformation";
+import type { PurchaseSurface } from "../itemPurchase/types/purchase";
 
 type TGamePassDiscount = {
 	discountCampaign?: string;
@@ -47,6 +48,7 @@ export type TStartGamepassPurchaseFlowArgs = {
 	iconAssetId: number;
 	discountInformation?: TGamePassDiscountInformation | null;
 	onPurchaseSuccess?: () => void;
+	surface?: PurchaseSurface;
 };
 
 export function startGamepassPurchaseFlow(
@@ -90,6 +92,7 @@ export function startGamepassPurchaseFlow(
 					? toDiscountInformation(args.discountInformation)
 					: null,
 				onPurchaseSuccess: args.onPurchaseSuccess,
+				surface: args.surface,
 			},
 		}),
 		container,

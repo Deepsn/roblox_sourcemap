@@ -143,6 +143,9 @@ Roblox.LangDynamic["CommonUI.Features"] = {
 	"Label.ContactUs2": "Contact us",
 	"Label.MyLibrary": "Library",
 	"Label.Inbox": "Inbox",
+	"Label.Owner": "Owner",
+	"Label.Collections": "Collections",
+	"Label.CurrentlyWearing": "Currently Wearing",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

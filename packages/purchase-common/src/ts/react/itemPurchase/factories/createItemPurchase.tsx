@@ -179,7 +179,7 @@ export interface ItemPurchaseProps {
 	saleLocationId?: number | null;
 	/** Developer product purchases only. Defaults to ExperienceDetailPage. */
 	requestLocationType?: DeveloperProductRequestLocationType;
-	/** Developer product purchases only. Sent as purchasePayload.surface. */
+	/** Developer product and game pass purchases only. Sent as purchasePayload.surface. */
 	surface?: PurchaseSurface;
 	discountInformation?: DiscountInformation | null;
 	subscriptionTargetKey?: string | null;
@@ -748,6 +748,7 @@ export default function createItemPurchase({
 			const request = {
 				expectedPrice: price,
 				idempotencyKey,
+				...(surface && { purchasePayload: { surface } }),
 			};
 
 			if (productId === null) {

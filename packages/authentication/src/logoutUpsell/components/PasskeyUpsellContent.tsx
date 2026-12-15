@@ -108,12 +108,14 @@ const PasskeyUpsellContent: React.FC<PasskeyUpsellContentProps> = ({
 							aria-hidden="true"
 						/>
 					</div>
-					<DialogTitle className="text-heading-small">
-						{translations.title}
-					</DialogTitle>
-					<p className="text-body-medium margin-bottom-none">
-						{translations.body}
-					</p>
+					<div className="padding-top-large">
+						<DialogTitle className="text-heading-small padding-bottom-xsmall">
+							{translations.title}
+						</DialogTitle>
+						<p className="text-body-medium margin-bottom-none">
+							{translations.body}
+						</p>
+					</div>
 				</div>
 			</DialogBody>
 			<DialogFooter>
