@@ -1,9 +1,8 @@
-import { Fragment, useCallback, useContext, useMemo } from "react";
+import { Fragment, useCallback, useContext, useEffect, useMemo } from "react";
 import classNames from "classnames";
-import { useFullKeyTranslations } from "@rbx/www-common/i18n";
+import { useFullKeyTranslations, useLocale } from "@rbx/www-common/i18n";
 import { Button, Icon, Media } from "@rbx/foundation-ui";
 import { PriceTag } from "@rbx/payments/priceTag";
-import { formatNumber } from "@rbx/core-scripts/format/number";
 import {
 	LimitedTimeBonusItem,
 	LimitedTimeBonusOfferMetadata,
@@ -24,7 +23,8 @@ import {
 } from "../../contexts/PurchaseContext";
 import { BuyRobuxPageContext } from "../../contexts/BuyRobuxPageContext";
 import { formatAmount } from "../../utils/formatMoney";
-import { trackCounter } from "../../observability";
+import { trackCounter, trackError } from "../../observability";
+import { useFormatNumber } from "../../hooks/useFormatNumber";
 import {
 	getSectionTrackingProps,
 	getRobuxProductTrackingProps,
@@ -142,25 +142,47 @@ function RobuxTile({
 	);
 }
 
-function OfferBanner({
-	offer,
-	daysLeft,
-}: {
-	offer: LimitedTimeBonusOfferMetadata;
-	daysLeft?: number;
-}) {
+function OfferBanner({ offer }: { offer: LimitedTimeBonusOfferMetadata }) {
 	const { translateFullKey } = useFullKeyTranslations();
-	const { discountPercentage } = offer;
+	const locale = useLocale();
+	const formatNumber = useFormatNumber();
+	const { discountPercentage, effectiveExpirationSeconds } = offer;
 	const maxDiscountRobux = Number(offer.maxDiscountRobux ?? 0);
 	const formattedMaxDiscountRobux = formatNumber(maxDiscountRobux);
-	const expirationText =
-		daysLeft === undefined
-			? ""
-			: translateFullKey(
-					"Feature.BuyRobux.Label.OfferExpiration",
-					{ daysLeft },
-					`Offer expires in ${daysLeft} ${daysLeft === 1 ? "day" : "days"}.`,
-				);
+	const seconds = Number(effectiveExpirationSeconds);
+	const hasDuration = Number.isSafeInteger(seconds) && seconds > 0;
+	const isLifetimeInvalid =
+		effectiveExpirationSeconds !== undefined && !hasDuration;
+
+	useEffect(() => {
+		if (isLifetimeInvalid) {
+			trackError("OfferRedemptionWindowInvalidLifetime", null);
+		}
+	}, [isLifetimeInvalid]);
+
+	let expirationText = "";
+	if (hasDuration) {
+		const secondsPerDay = 86_400;
+		if (seconds < secondsPerDay) {
+			expirationText = translateFullKey(
+				"Feature.BuyRobux.Label.OfferRedemptionWindowLessThanADay",
+				undefined,
+				"You'll have less than a day to use this offer.",
+			);
+		} else {
+			const durationDays = Math.ceil(seconds / secondsPerDay);
+			const duration = new Intl.NumberFormat(locale, {
+				style: "unit",
+				unit: "day",
+				unitDisplay: "long",
+			}).format(durationDays);
+			expirationText = translateFullKey(
+				"Feature.BuyRobux.Label.OfferRedemptionWindowUpToDays",
+				{ durationDays },
+				`You'll have up to ${duration} to use this offer.`,
+			);
+		}
+	}
 
 	return (
 		<div className="flex flex-row items-center gap-medium min-width-0">
@@ -172,23 +194,20 @@ function OfferBanner({
 					{translateFullKey(
 						"Feature.BuyRobux.Label.OfferDiscountTitle",
 						{ discountPercentage },
-						`Enjoy ${discountPercentage}% off one item`,
+						`Get ${discountPercentage}% off 1 item`,
 					)}
 				</span>
 				<span className="text-body-medium content-default">
 					{maxDiscountRobux > 0
 						? translateFullKey(
 								"Feature.BuyRobux.Label.OfferDiscountDescription",
-								{
-									discountPercentage,
-									maxDiscountRobux: formattedMaxDiscountRobux,
-								},
-								`Get ${discountPercentage}% off up to ${formattedMaxDiscountRobux} Robux on any item.`,
+								{ maxDiscountRobux: formattedMaxDiscountRobux },
+								`Save up to ${formattedMaxDiscountRobux} Robux on any item.`,
 							)
 						: translateFullKey(
 								"Feature.BuyRobux.Label.OfferDiscountDescriptionWithoutCap",
 								{ discountPercentage },
-								`Get ${discountPercentage}% off any item.`,
+								`Save on any item.`,
 							)}
 					{expirationText && <Fragment> {expirationText}</Fragment>}
 				</span>
@@ -203,9 +222,8 @@ function BonusItemCard({
 	totalCards,
 	redirectUrl,
 	showPersonalizedRecommendationsMenu,
-	daysLeft,
 	onPurchaseClick,
-}: BonusItemCardProps & { daysLeft?: number }) {
+}: BonusItemCardProps) {
 	const { translateFullKey } = useFullKeyTranslations();
 	const metadata = item.displayableBonus.collectibleItemMetadata;
 	const offer = item.displayableBonus.offerMetadata;
@@ -252,7 +270,7 @@ function BonusItemCard({
 					})}
 				>
 					{offer ? (
-						<OfferBanner offer={offer} daysLeft={daysLeft} />
+						<OfferBanner offer={offer} />
 					) : (
 						<Fragment>
 							{metadata?.image2dUrl && (
@@ -425,7 +443,6 @@ export function LimitedTimeBonusSection({
 						showPersonalizedRecommendationsMenu={
 							sectionBase.showPersonalizedRecommendationsMenu
 						}
-						daysLeft={daysLeftResult.success ? daysLeftResult.value : undefined}
 						onPurchaseClick={handlePurchaseClick}
 					/>
 				))}

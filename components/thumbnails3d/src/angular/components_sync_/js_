@@ -1,5 +1,5 @@
 var map = {
-  "./3dThumbnailComponent.js": "293"
+  "./3dThumbnailComponent.js": "60"
 };
 
 
@@ -20,4 +20,4 @@ __rspack_context.keys = function webpackContextKeys() {
 };
 __rspack_context.resolve = __rspack_context_resolve;
 module.exports = __rspack_context;
-__rspack_context.id = 928;
+__rspack_context.id = 547;

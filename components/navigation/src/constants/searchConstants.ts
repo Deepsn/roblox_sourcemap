@@ -1,4 +1,5 @@
 import environmentUrls from "@rbx/environment-urls";
+import * as PageNames from "@rbx/page-names/names";
 import { forViewer } from "../util/searchLinks";
 import linkConstants from "./linkConstants";
 
@@ -29,11 +30,11 @@ export default {
 	},
 	englishLanguageCode: "en",
 	avatarAutocompleteUrlLocations: [
-		"Catalog",
-		"Trades",
-		"Inventory",
-		"Avatar",
-		"CatalogItem",
+		PageNames.Catalog,
+		PageNames.Trades,
+		PageNames.Inventory,
+		PageNames.Avatar,
+		PageNames.CatalogItem,
 	],
 	avatarAutocompleteSuggestionLimit: 5,
 	isSpecialTreatmentAutocompleteRestricted: (

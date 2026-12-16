@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { window } from "@rbx/core-lib/browser";
 import { useTranslations } from "@rbx/www-common/i18n";
-import { getCurrentUser } from "@rbx/www-common/user";
+import { useCurrentUser } from "@rbx/www-common/user";
 import {
 	TLoggedInUsers,
 	TRenderBaseConfirmationModal,
 } from "@rbx/authentication-common/types/accountSwitcherTypes";
 import EVENT_CONSTANTS from "@rbx/authentication-common/constants/eventsConstants";
+import { showUncheckedBadge } from "@rbx/identity-badges";
 import {
 	commonUiTranslationKeys,
 	confirmationModalOrigins,
@@ -85,7 +86,7 @@ const AccountSwitcherContainerContent = ({
 	const [users, setUsers] = useState<TLoggedInUsers | null>(null);
 
 	// Only allow showing as modal if user is authenticated
-	const shouldShowAsModal = getCurrentUser() != null && isModal;
+	const shouldShowAsModal = useCurrentUser() != null && isModal;
 
 	const context = shouldShowAsModal
 		? EVENT_CONSTANTS.context.accountSwitcherModal
@@ -246,6 +247,7 @@ const AccountSwitcherContainerContent = ({
 						usersAvailableForSwitching: [],
 					}
 				}
+				currentUserHasUncheckedBadge={showUncheckedBadge()}
 				pending={pending}
 				hideAddAccount={suppressAddAccountRow}
 				onSwitchAccount={onSwitchAccount}
@@ -266,11 +268,12 @@ const AccountSwitcherContainerContent = ({
 				users.usersAvailableForSwitching.length > 0 && (
 					<AccountSwitcher
 						users={users.usersAvailableForSwitching}
+						pending={pending}
 						titleText={titleText}
 						helpText={helpText}
 						suppressAddAccountRow={suppressAddAccountRow}
-						onAccountSelection={onSwitchAccount}
-						handleAddAccount={onAddAccount}
+						onSwitchAccount={onSwitchAccount}
+						onAddAccount={onAddAccount}
 					/>
 				)}
 		</div>

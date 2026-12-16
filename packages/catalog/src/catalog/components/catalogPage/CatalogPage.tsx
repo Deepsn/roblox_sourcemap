@@ -58,6 +58,7 @@ import {
 	trackCatalogFilterClick,
 	trackCatalogSearchClick,
 } from "../../../analytics/axTrackingEvents";
+import { document } from "@rbx/core-lib/browser";
 /*
   CatalogPage is the main component for the catalog page. It is responsible for initializing the page and setting up the necessary hooks and services.
 
@@ -786,7 +787,10 @@ function CatalogPage({
 									{translate("Heading.Marketplace")}
 								</a>
 							</h1>
-							<MarketplaceOfferBanner className="marketplace-offer-banner-heading" />
+							<MarketplaceOfferBanner
+								className="marketplace-offer-banner-heading"
+								showExpiration={false}
+							/>
 							<a
 								className="btn-growth-md buy-robux"
 								href={buyRobuxButtonUrl}

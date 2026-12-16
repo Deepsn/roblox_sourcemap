@@ -94,6 +94,8 @@ Roblox.LangDynamic["Feature.PrivateServers"] = {
 	"Label.StatusFilterInactive": "Inactive",
 	"Label.PerMonthAbbv": "{price}/mo",
 	"Label.ExpiresOnDate": "Expires {date}",
+	"Description.PurchaseRenewalTerms":
+		'By clicking "{ctaText}", you agree to the {linkStart}Terms of Use{linkEnd}. You will be automatically charged each month and can cancel at any time.',
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

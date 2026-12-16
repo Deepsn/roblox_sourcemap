@@ -20,6 +20,7 @@ import AddAccountButton from "./AddAccountButton";
 export type AccountSwitcherSheetProps = {
 	readonly open: boolean;
 	readonly loggedInUsers: TLoggedInUsers;
+	readonly currentUserHasUncheckedBadge: boolean;
 	readonly pending: AccountSwitcherPendingAction | null;
 	readonly hideAddAccount?: boolean;
 	readonly children?: ReactNode;
@@ -32,6 +33,7 @@ export type AccountSwitcherSheetProps = {
 export default function AccountSwitcherSheet({
 	open,
 	loggedInUsers,
+	currentUserHasUncheckedBadge,
 	pending,
 	hideAddAccount = false,
 	children,
@@ -44,7 +46,6 @@ export default function AccountSwitcherSheet({
 		isAccountLimitReached,
 		usersAvailableForSwitching: users,
 		activeUser: currentUser,
-		loggedOutUser,
 	} = loggedInUsers ?? {};
 	const translate = useTranslations("Authentication.AccountSwitch");
 	const translateControls = useTranslations("CommonUI.Controls");
@@ -84,10 +85,9 @@ export default function AccountSwitcherSheet({
 						</p>
 					)}
 					<AccountSwitcherList
-						currentUser={currentUser}
-						loggedOutUser={loggedOutUser}
+						loggedInUsers={loggedInUsers}
+						currentUserHasUncheckedBadge={currentUserHasUncheckedBadge}
 						pending={pending}
-						users={users}
 						onSwitchAccount={onSwitchAccount}
 						onSignIn={onSignIn}
 					/>

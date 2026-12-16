@@ -1,4 +1,4 @@
-import { localStorageService } from "core-roblox-utilities";
+import { getItem, setItem } from "@rbx/core-lib/local-storage";
 import { formatSeoName } from "@rbx/core-scripts/format/string";
 import { TDetailEntry } from "@rbx/legacy-webapp-types/Roblox";
 import {
@@ -17,6 +17,14 @@ import {
 	TTimedOption,
 } from "../constants/types";
 import { urlConfigs, itemTypes } from "../constants/shoppingCartConstants";
+import { document } from "@rbx/core-lib/browser";
+
+declare module "@rbx/core-lib/local-storage" {
+	// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
+	interface LocalStorageRegistry {
+		[key: `Roblox.AvatarMarketplace.Cart:${string}`]: TCartState;
+	}
+}
 
 export const rand = (() => {
 	const chars =
@@ -31,7 +39,7 @@ export const rand = (() => {
 	};
 })();
 
-function getCartStorageKey() {
+function getCartStorageKey(): `Roblox.AvatarMarketplace.Cart:${number | ""}` {
 	const currentUserId = isAuthenticated() && userId();
 	return `Roblox.AvatarMarketplace.Cart:${currentUserId || ""}`;
 }
@@ -46,13 +54,13 @@ export function fetchCartState(): TCartState {
 		resellers: {},
 		purchaseParams: {},
 		itemDetails: {},
-		...(localStorageService.getLocalStorage(key) as Partial<TCartState>),
+		...(getItem(key) as Partial<TCartState>),
 	} as TCartState;
 }
 
 export function setCartState(obj: TCartState): void {
 	const key = getCartStorageKey();
-	localStorageService.setLocalStorage(key, obj);
+	setItem(key, obj);
 }
 
 /**
@@ -405,7 +413,7 @@ function doesDomElementContainQuerySelector(
 	target: Element,
 	selector: string,
 ): boolean {
-	const elms = document.querySelectorAll(selector);
+	const elms = document?.querySelectorAll(selector);
 	if (elms?.length) {
 		for (let i = 0; i < elms.length; i++) {
 			const elm = elms[i];

@@ -400,6 +400,9 @@ Roblox.LangDynamic["Feature.RobloxSubscription"] = {
 	"Description.PlusDaysItemBody": "Free for Plus subscribers. Tap to redeem.",
 	"Description.PlusDaysItemClaimedBody": "Redeemed. Tap to equip item.",
 	"Description.PlusDaysItemTitle": "Today's Plus Days item",
+	"Description.Benefit.SpawnEffects": "Spawn effects",
+	"Description.Benefit.SpawnEffectsSubtitle":
+		"Stand out every time you arrive in a game",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

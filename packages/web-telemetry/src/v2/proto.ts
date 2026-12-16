@@ -61,10 +61,24 @@ const BATCH_EVENT_TYPE =
 
 const textEncoder = new TextEncoder();
 
+type Int64Like = number | bigint;
+
+const TWO_32 = 2 ** 32;
+const INT64_MIN = -(2 ** 63);
+const UINT64_LIMIT = 2 ** 64;
+
+function fitsInt64(value: number): boolean {
+	return Number.isInteger(value) && value >= INT64_MIN && value < UINT64_LIMIT;
+}
+
 class ProtoWriter {
 	private readonly buf: number[] = [];
 
-	writeVarint(value: bigint | number): void {
+	writeVarint(value: Int64Like): void {
+		if (typeof value === "number" && fitsInt64(Math.trunc(value))) {
+			this.writeNumberVarint(Math.trunc(value));
+			return;
+		}
 		let v = typeof value === "bigint" ? value : BigInt(Math.trunc(value));
 		if (v < BigInt(0)) {
 			// Two's complement: encode as 64-bit
@@ -75,6 +89,18 @@ class ProtoWriter {
 			v >>= BigInt(7);
 		}
 		this.buf.push(Number(v));
+	}
+
+	// Same bytes as the BigInt path, without BigInt (Safari < 14), via 32-bit halves of the 64-bit two's complement.
+	private writeNumberVarint(v: number): void {
+		let lo = ((v % TWO_32) + TWO_32) % TWO_32;
+		let hi = (Math.floor(v / TWO_32) + TWO_32) % TWO_32;
+		while (hi > 0 || lo > 127) {
+			this.buf.push((lo & 0x7f) | 0x80);
+			lo = ((lo >>> 7) | (hi << 25)) >>> 0;
+			hi >>>= 7;
+		}
+		this.buf.push(lo);
 	}
 
 	writeString(s: string): void {
@@ -161,9 +187,13 @@ function encodeAttributes(attrs: Attributes): Uint8Array {
 				});
 				w.writeVarint(AT_INT32);
 				w.writeBytes(entry);
-			} else if (Number.isInteger(value)) {
+			} else if (
+				Number.isInteger(value) &&
+				value >= INT64_MIN &&
+				value < 2 ** 63
+			) {
 				const entry = encodeMapEntry(key, tag(2, WIRE_VARINT), (e) => {
-					e.writeVarint(BigInt(value));
+					e.writeVarint(value);
 				});
 				w.writeVarint(AT_INT64);
 				w.writeBytes(entry);
@@ -184,7 +214,7 @@ function encodeAttributes(attrs: Attributes): Uint8Array {
 export type CounterEventData = {
 	name: string;
 	value: number;
-	timestampMs: bigint;
+	timestampMs: Int64Like;
 	attributes?: Attributes;
 };
 
@@ -209,10 +239,10 @@ function encodeCounter(event: CounterEventData): Uint8Array {
 export type HistogramEventData = {
 	name: string;
 	sum: number;
-	count: bigint;
+	count: Int64Like;
 	bucketIndices: number[];
-	countsInBuckets: bigint[];
-	timestampMs: bigint;
+	countsInBuckets: Int64Like[];
+	timestampMs: Int64Like;
 	attributes?: Attributes;
 };
 
@@ -264,7 +294,7 @@ function encodeHistogram(event: HistogramEventData): Uint8Array {
 function encodeBatchEvent(
 	counters: Uint8Array[],
 	stats: Uint8Array[],
-	batchTimestampMs: bigint,
+	batchTimestampMs: Int64Like,
 ): Uint8Array {
 	const w = new ProtoWriter();
 	w.writeVarint(BATCH_TIMESTAMP);
@@ -283,8 +313,8 @@ function encodeBatchEvent(
 function encodeBatchEventWithMeta(
 	counters: Uint8Array[],
 	stats: Uint8Array[],
-	batchTimestampMs: bigint,
-	version: bigint,
+	batchTimestampMs: Int64Like,
+	version: Int64Like,
 	uuid: string,
 ): Uint8Array {
 	const w = new ProtoWriter();
@@ -343,7 +373,7 @@ function encodeSendOptimizedBatchRequest(payloads: Uint8Array[]): Uint8Array {
 
 export function sendCounterBatch(
 	counters: CounterEventData[],
-	batchTimestampMs: bigint,
+	batchTimestampMs: Int64Like,
 ): void {
 	const encodedCounters = counters.map(encodeCounter);
 	const batchPayload = encodeBatchEvent(encodedCounters, [], batchTimestampMs);
@@ -353,7 +383,7 @@ export function sendCounterBatch(
 
 export function sendCounterBatchSync(
 	counters: CounterEventData[],
-	batchTimestampMs: bigint,
+	batchTimestampMs: Int64Like,
 ): void {
 	const encodedCounters = counters.map(encodeCounter);
 	const batchPayload = encodeBatchEvent(encodedCounters, [], batchTimestampMs);
@@ -364,8 +394,8 @@ export function sendCounterBatchSync(
 
 export function sendHistogramBatch(
 	histograms: HistogramEventData[],
-	batchTimestampMs: bigint,
-	version: bigint,
+	batchTimestampMs: Int64Like,
+	version: Int64Like,
 	uuid: string,
 ): void {
 	const encodedStats = histograms.map(encodeHistogram);
@@ -382,8 +412,8 @@ export function sendHistogramBatch(
 
 export function sendHistogramBatchSync(
 	histograms: HistogramEventData[],
-	batchTimestampMs: bigint,
-	version: bigint,
+	batchTimestampMs: Int64Like,
+	version: Int64Like,
 	uuid: string,
 ): void {
 	const encodedStats = histograms.map(encodeHistogram);

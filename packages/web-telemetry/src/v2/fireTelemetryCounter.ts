@@ -5,7 +5,6 @@ import {
 } from "./proto";
 import type { Attributes, FireTelemetryCounterFn } from "../types";
 import { isValidIdentifier } from "../validate";
-import { hasBigInt } from "./hasBigInt";
 
 const DEFAULT_BATCH_SIZE = 10;
 const DEFAULT_BATCH_INTERVAL_MS = 250;
@@ -23,7 +22,7 @@ type QueuedEvent = {
 	name: string;
 	attributes?: Attributes;
 	value: number;
-	timestampMs: bigint;
+	timestampMs: number;
 };
 
 type Queue = { items: QueuedEvent[]; onFlushError: (error: unknown) => void };
@@ -39,7 +38,7 @@ function send(items: QueuedEvent[], forceSync?: boolean): void {
 		timestampMs: data.timestampMs,
 		attributes: data.attributes,
 	}));
-	const batchTimestampMs = BigInt(Date.now());
+	const batchTimestampMs = Date.now();
 	const useSync =
 		forceSync === true ||
 		isTearingDown ||
@@ -135,10 +134,6 @@ export function createFireTelemetryCounter(
 		return () => {}; // eslint-disable-line @typescript-eslint/no-empty-function
 	}
 
-	if (!hasBigInt()) {
-		return () => {}; // eslint-disable-line @typescript-eslint/no-empty-function
-	}
-
 	function onFlushError(error: unknown): void {
 		reportError(
 			`@rbx/web-telemetry: failed to send counters: ${String(error)}`,
@@ -194,7 +189,7 @@ export function createFireTelemetryCounter(
 			name: fullName,
 			attributes: finalAttributes,
 			value: resolvedValue,
-			timestampMs: BigInt(Date.now()),
+			timestampMs: Date.now(),
 		});
 
 		if (queue.length >= batchSize) {

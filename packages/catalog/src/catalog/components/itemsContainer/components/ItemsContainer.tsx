@@ -24,6 +24,7 @@ import {
 	trackCatalogPaginationClick,
 	TPaginationMode,
 } from "../../../../analytics/axTrackingEvents";
+import { window } from "@rbx/core-lib/browser";
 
 export type ItemsContainerProps = {
 	searchOptions: SearchOptionsData;
@@ -129,7 +130,7 @@ function ItemsContainer(
 		searchResultList.length > catalogConstants.numberOfSearchItemsExpanded;
 
 	const returnToTop = () => {
-		window.scrollTo({ top: 0, behavior: "smooth" });
+		window?.scrollTo({ top: 0, behavior: "smooth" });
 	};
 
 	const { orderedItems, showShimmer } = useOrderedItems(

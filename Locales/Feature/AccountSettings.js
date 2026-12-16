@@ -2954,6 +2954,16 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"Description.DataRequestHelpCenter":
 		"Don't see what you need? Visit our {linkStart}Help Center{linkEnd}.",
 	"ScopeType.Badge": "your badges",
+	"Action.CreateDataRequest": "Create request",
+	"Description.NoDataRequests": "No requests in the last 6 months.",
+	"Label.DataRequestsInProgress": "In progress",
+	"Label.DataRequestsCompleted": "Completed",
+	"Label.DataRequestSubmitted": "Submitted {date}",
+	"Label.DataRequestGenerating": "Generating",
+	"Label.DataRequestExpires": "Expires {date}",
+	"Label.DataRequestExpired": "Expired {date}",
+	"Description.DataRequestHistoryPeriod":
+		"Showing requests from the last 6 months.",
 	"Description.DataGroup.ChatsMessages":
 		"Your chat messages and community wall posts.",
 	"Label.DataGroup.AccountActivity": "Account Activity",
@@ -2972,6 +2982,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
 	"Label.PerTransferLimit": "Per transfer limit",
 	"Description.FreeTransfersRemaining":
 		"You have {count} free transfers remaining.",
+	"Label.AppHasAccessTo": "This app has access to:",
 	"Label.YearsOldPlural":
 		"{ageInYears, plural, =1 {# year old} other {# years old}}",
 	"ScopeType.GroupAuditLog": "Community Audit Log",
