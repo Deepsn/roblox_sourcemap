@@ -403,6 +403,8 @@ Roblox.LangDynamic["Feature.RobloxSubscription"] = {
 	"Description.Benefit.SpawnEffects": "Spawn effects",
 	"Description.Benefit.SpawnEffectsSubtitle":
 		"Stand out every time you arrive in a game",
+	"Description.Benefit.SpawnEffectsAppTheme":
+		"Customize spawn effects and app theme",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&

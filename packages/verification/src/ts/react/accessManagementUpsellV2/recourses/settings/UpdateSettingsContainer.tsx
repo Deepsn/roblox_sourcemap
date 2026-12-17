@@ -37,7 +37,9 @@ const UpdateSettingsContainerWithTranslations = (
 	props: Omit<
 		React.ComponentProps<typeof UpdateSettingsContainer>,
 		"translate"
-	> & { translate?: TranslateFunction },
+	> & {
+		translate?: TranslateFunction;
+	},
 ): React.JSX.Element => {
 	const translate = useUpdateSettingsTranslate();
 	return <UpdateSettingsContainer {...props} translate={translate} />;

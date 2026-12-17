@@ -1,9 +1,4 @@
-import {
-	createContext,
-	useContext,
-	type ComponentType,
-	type ReactNode,
-} from "react";
+import { createContext, useContext, type ComponentType } from "react";
 import { window as browserWindow } from "@rbx/core-lib/browser";
 import type { ValueOf } from "@rbx/core-lib";
 import type { AuthenticatedUser } from "@rbx/core-scripts/meta/user";
@@ -37,12 +32,6 @@ export type CreditBalanceForNavigation = {
 export type RobuxBadge = {
 	is_virtual_item_available: boolean;
 	active_virtual_item_start_time_seconds_utc: number;
-};
-
-export type PlusNavEntries = {
-	isPlusSubscriber: boolean;
-	topEntries: ReactNode;
-	upsellEntry: ReactNode;
 };
 
 export type NavCapabilities = {
@@ -86,7 +75,7 @@ export type NavCapabilities = {
 		onExpose: () => void;
 		onClick: () => void;
 	};
-	usePlusNavEntries: (currentPath: string) => PlusNavEntries;
+	useIsPlusSubscriber: () => boolean;
 	logLeftNavExposure: () => Promise<void>;
 	logTopNavDownloadExposure: () => Promise<void>;
 	readInboxName: () => Promise<InboxNameRead>;

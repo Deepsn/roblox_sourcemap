@@ -63,7 +63,7 @@ const FIRST_PARTY_DOMAINS = [
 	".simulpong.com",
 ];
 
-function isFirstPartyHost(hostWithPort: string): boolean {
+export function isFirstPartyHost(hostWithPort: string): boolean {
 	const host = hostWithPort.replace(/:\d+$/, "").toLowerCase();
 	return FIRST_PARTY_DOMAINS.some((domain) =>
 		domain.startsWith(".")

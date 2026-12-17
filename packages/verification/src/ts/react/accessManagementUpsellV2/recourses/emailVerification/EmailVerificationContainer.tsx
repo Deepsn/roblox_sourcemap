@@ -56,7 +56,9 @@ const EmailVerificationContainerWithTranslations = (
 	props: Omit<
 		React.ComponentProps<typeof EmailVerificationContainer>,
 		"translate"
-	> & { translate?: TranslateFunction },
+	> & {
+		translate?: TranslateFunction;
+	},
 ): React.JSX.Element => {
 	const translate = useEmailUpsellTranslate();
 	return <EmailVerificationContainer {...props} translate={translate} />;

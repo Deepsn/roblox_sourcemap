@@ -160,7 +160,9 @@ const ParentalRequestContainerWithTranslations = (
 	props: Omit<
 		React.ComponentProps<typeof ParentalRequestContainer>,
 		"translate"
-	> & { translate?: TranslateFunction },
+	> & {
+		translate?: TranslateFunction;
+	},
 ): React.JSX.Element => {
 	const translate = useParentalRequestTranslate();
 	return <ParentalRequestContainer {...props} translate={translate} />;
