@@ -15,6 +15,13 @@ var externals = {
 		"auth",
 		"hybridResponse",
 	],
+	// Same module: core-scripts' hybrid-response re-exports it, and Lua resolves this copy's calls.
+	"@rbx/www-common/auth/hybrid-response": [
+		"Roblox",
+		"core-scripts",
+		"auth",
+		"hybridResponse",
+	],
 	"@rbx/core-scripts/auth/xsrfToken": [
 		"Roblox",
 		"core-scripts",

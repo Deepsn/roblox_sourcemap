@@ -8,7 +8,7 @@ import * as json from "@rbx/core-lib/json";
 import type { JsonSerializable } from "@rbx/core-lib/json";
 import { AnyUrl } from "@rbx/core-lib/url/any";
 import { Url } from "@rbx/core-lib/url";
-import { hbaMeta as readHbaMeta } from "./hba";
+import { hbaMetaOrDefaults as readHbaMeta } from "./hba";
 import {
 	BatGenerationErrorInfo,
 	BatGenerationErrorKind,

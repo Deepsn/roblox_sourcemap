@@ -70,7 +70,6 @@ import useMobileWebSignupForPlay from "../hooks/useMobileWebSignupForPlay";
 import usePurchaseProductData from "../hooks/usePurchaseProductData";
 import usePlayOnWeb from "../hooks/usePlayOnWeb";
 import useWasmJoinId from "../hooks/useWasmJoinId";
-import { openPlayOnWeb } from "../utils/openPlayOnWeb";
 import { AgeCheckNeededButton } from "./AgeCheckNeededButton";
 import LoadingButton from "./LoadingButton";
 import "./playButton.css";
@@ -196,6 +195,7 @@ const playOnWebPrimaryStatuses: ReadonlySet<TPlayabilityStatus> =
 export type OverflowMenuProps = {
 	universeId: string;
 	onPlayOnWeb: () => void;
+	onPlayOnWebImpression: () => void;
 };
 
 export type TPlayButtonProps = {
@@ -519,34 +519,26 @@ const MagicPlayButton = ({
 	} = playButtonProps;
 	// The Play click already went through the playable UX treatment, so the dialog's Play on Web
 	// opens the tab directly. The dialog reads it after the click, so it's read through a ref.
+	const { playOnWeb: playOnWebFallbackDialog } = usePlayOnWeb(
+		{
+			placeId,
+			rootPlaceId,
+			universeId,
+			privateServerLinkCode,
+			gameInstanceId,
+			eventProperties,
+			wasmJoinId,
+			eventContext: playOnWebFallbackDialogClickEventContext,
+			source: "playOnWebFallbackDialog",
+			showedMaturityRating: hasShownCompleteIarcRating,
+		},
+		playButtonProps.pageContext,
+		{ skipPlayabilityFetch: true },
+	);
 	const playOnWebRef = useRef<(() => void) | undefined>(undefined);
 	useEffect(() => {
-		playOnWebRef.current = wasmJoinId
-			? () => {
-					openPlayOnWeb({
-						placeId,
-						rootPlaceId,
-						universeId,
-						privateServerLinkCode,
-						gameInstanceId,
-						eventProperties,
-						wasmJoinId,
-						eventContext: playOnWebFallbackDialogClickEventContext,
-						source: "playOnWebFallbackDialog",
-						showedMaturityRating: hasShownCompleteIarcRating,
-					});
-				}
-			: undefined;
-	}, [
-		wasmJoinId,
-		placeId,
-		rootPlaceId,
-		universeId,
-		privateServerLinkCode,
-		gameInstanceId,
-		eventProperties,
-		hasShownCompleteIarcRating,
-	]);
+		playOnWebRef.current = wasmJoinId ? playOnWebFallbackDialog : undefined;
+	}, [wasmJoinId, playOnWebFallbackDialog]);
 	const getPlayOnWeb = useCallback<GetPlayOnWeb>(
 		() => playOnWebRef.current,
 		[],
@@ -604,6 +596,7 @@ const MagicPlayButton = ({
 	const {
 		playOnWeb: playOnWebOverflowMenu,
 		playableUxTreatmentModal: overflowMenuPlayableUxTreatmentModal,
+		reportImpression: reportOverflowMenuImpression,
 	} = usePlayOnWeb(
 		{
 			placeId,
@@ -635,6 +628,7 @@ const MagicPlayButton = ({
 				renderOverflowMenu?.({
 					universeId,
 					onPlayOnWeb: playOnWebOverflowMenu,
+					onPlayOnWebImpression: reportOverflowMenuImpression,
 				})}
 		</React.Fragment>
 	);

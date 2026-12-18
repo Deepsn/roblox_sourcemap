@@ -73,8 +73,9 @@ export const observabilityRegistry = {
 		},
 		// Install status prediction (WEB-3779), from the shared launcher. InstallPrediction counts
 		// Play and Join clicks by predicted state; InstallObservation counts observer
-		// outcomes, with the no-label reason or "none" (9 values, under the backend's 10-value limit);
-		// InstallWrite counts cookie writes by new state.
+		// outcomes, with the no-label reason or "none" (9 values, under the backend's 10-value limit)
+		// and the state the launch's click predicted (InstallPrediction's 3), so outcomes can be
+		// scored against predictions; InstallWrite counts cookie writes by new state.
 		// AppRunningCheck counts the server's app-running checks by result (WEB-4070).
 		installStatus: {
 			counters: [
@@ -86,7 +87,7 @@ export const observabilityRegistry = {
 				{
 					name: "InstallObservation",
 					title: "Observation outcome",
-					dimensions: ["host", "outcome", "reason"],
+					dimensions: ["host", "outcome", "reason", "state"],
 				},
 				{
 					name: "InstallWrite",

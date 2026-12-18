@@ -1,11 +1,13 @@
 import { EnvironmentUrls } from "Roblox";
-import { httpService, UrlConfig } from "core-utilities";
+import { httpService, type UrlConfig } from "core-utilities";
 import {
 	Configuration,
 	SubscriptionsV2Api,
 	Subscription,
 	ProductType,
-} from "@rbx/client-subscriptions-api/v1";
+	PeriodType,
+	GrantType,
+} from "@rbx/client-subscriptions-api/v2";
 import serviceConstants from "../constants/serviceConstants";
 import {
 	GetSubscriptionStatusesRequest,
@@ -30,6 +32,7 @@ import {
 import { UserSubscription } from "../types/userSubscription";
 import { PremiumSubscription } from "../types/premiumSubscription";
 import { normalizeSubscriptionPaymentProvider } from "../utils/normalizeSubscriptionPaymentProvider";
+import { trackCounter } from "../../../observability";
 
 export const getSubscriptions = async (
 	params: GetSubscriptionsRequest,
@@ -307,17 +310,43 @@ const subscriptionsV2Api = new SubscriptionsV2Api(
  * @param productType Product type to filter by (e.g., 'CurrencySubscription')
  * @returns Array of V2 subscription objects
  */
+/**
+ * Returns the product id of the 1-week FAE free-trial Blackbird product, or null if unavailable.
+ */
+export const getFaeTrialProductId = async (): Promise<string | null> => {
+	try {
+		const response =
+			await subscriptionsV2Api.subscriptionsV2ListAvailableSubscriptionProducts(
+				{
+					productType: ProductType.Blackbird,
+					includePurchased: true,
+					grantType: GrantType.FaeFreeTrial,
+				},
+			);
+		return (
+			response.products.find((p) => p.periodType === PeriodType.Week)
+				?.productKey.id ?? null
+		);
+	} catch {
+		return null;
+	}
+};
+
 export const listSubscriptionsV2 = async (
 	productType: ProductType,
 ): Promise<Subscription[]> => {
+	trackCounter("ListSubscriptionsV2Called", { productType });
 	try {
 		const response = await subscriptionsV2Api.subscriptionsV2ListSubscriptions({
 			productType,
 			expirationTimestampMsStart: Date.now(),
 			resultsPerPage: 100,
 		});
-		return response.subscriptions ?? [];
+		const subscriptions = response.subscriptions ?? [];
+		trackCounter("ListSubscriptionsV2Succeeded", { productType });
+		return subscriptions;
 	} catch (error) {
+		trackCounter("ListSubscriptionsV2Failed", { productType });
 		return [];
 	}
 };

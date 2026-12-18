@@ -1,4 +1,4 @@
-// bundle: pageEnd___b13758ef43c19bfe45cfa51e83b0cd60_m // files: ~/Generated/js/Roblox_TranslationResources_Common_PresenceResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_LoginResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_OneTimePasscodeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_ControlsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_CaptchaResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_MessagesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ForceAuthenticatorResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ForceTwoStepVerificationResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ProofOfWorkChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ReauthenticationResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_RostileChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_SecurityQuestionsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PrivateAccessTokenChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_DeviceIntegrityChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_VerificationUpsellResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_AccountSettingsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_AccountSwitchResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_FeaturesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_RecommendationsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ProfileBadgesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PlacesListResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Common_AlertsAndOptionsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Common_VisitGameResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_DownloadLandingResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ShopDialogResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Purchasing_RedeemGameCardResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_NotApprovedResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_PasskeyResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_TrackingResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_IdVerificationResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_AgeVerificationUpsellResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ParentsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_FriendsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Verification_IdentityResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_GameBadgesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PremiumResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_CatalogResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ItemModelResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ServerListResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_VIPServerResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_GameLaunchGuestModeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PromotedChannelsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_GameDetailsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_CommunityLinksResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_SubscriptionResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_GamePassResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Common_GameSortsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_SocialShareResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_VirtualEventsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_UserAgreementsResources_en_us_standard.js // ~/Generated/js/Roblox_TranslationResources_Common_PresenceResources_en_us_standard.js
+// bundle: pageEnd___a2a846ce25e3e380d4e22bac7201f897_m // files: ~/Generated/js/Roblox_TranslationResources_Common_PresenceResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_LoginResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_OneTimePasscodeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_ControlsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_CaptchaResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_MessagesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ForceAuthenticatorResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ForceTwoStepVerificationResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ProofOfWorkChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ReauthenticationResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_RostileChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_SecurityQuestionsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PrivateAccessTokenChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_DeviceIntegrityChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_VerificationUpsellResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_AccountSettingsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_AccountSwitchResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_FeaturesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_RecommendationsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ProfileBadgesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PlacesListResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Common_AlertsAndOptionsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Common_VisitGameResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_DownloadLandingResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ShopDialogResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Purchasing_RedeemGameCardResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_NotApprovedResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_PasskeyResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_TrackingResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_IdVerificationResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_AgeVerificationUpsellResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ParentsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_FriendsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Verification_IdentityResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_GameBadgesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PremiumResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_CatalogResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ItemModelResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ServerListResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_VIPServerResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_GameLaunchGuestModeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PromotedChannelsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_GameDetailsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_CommunityLinksResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_SubscriptionResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_GamePassResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Common_GameSortsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_SocialShareResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_VirtualEventsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_UserAgreementsResources_en_us_standard.js // ~/Generated/js/Roblox_TranslationResources_Common_PresenceResources_en_us_standard.js
 var Roblox = Roblox || {};
 Roblox.Lang = Roblox.Lang || {};
 Roblox.Lang["Common.Presence"] = {
@@ -17,7 +17,7 @@ Roblox.Lang["Authentication.Login"] = {
 	"Action.AnotherLoggedInDevice": "Another Logged In Device",
 	"Action.Cancel": "Cancel",
 	"Action.Continue": "Continue",
-	"Action.CreateANewAccount": "Create A New Account",
+	"Action.CreateANewAccount": "Create new account",
 	"Action.DeviceCode": "Quick Log In",
 	"Action.DownloadNow": "Download Now",
 	"Action.EmailMeALoginCode": "Email Me a Login Code",
@@ -579,15 +579,15 @@ Roblox.Lang = Roblox.Lang || {};
 Roblox.Lang["Feature.VerificationUpsell"] = {
 	"Action.AddEmailAddress": "Add Email Address",
 	"Action.AddPhone": "Add Phone",
-	"Action.AddPhoneNumber": "Add Phone Number",
+	"Action.AddPhoneNumber": "Add phone number",
 	"Action.AddPhoneVoice": "Add Phone for Voice Chat",
 	"Action.ChangeEmail": "Change Email",
 	"Action.ChangeNumber": "Change Number",
-	"Action.ChangePhoneNumber": "Change Phone Number",
-	"Action.CodeResent": "Code Sent",
+	"Action.ChangePhoneNumber": "Change phone number",
+	"Action.CodeResent": "Code sent",
 	"Action.Continue": "Continue",
-	"Action.Dialog.EditPhonePrimary": "Edit Phone",
-	"Action.Dialog.EditPhoneSecondary": "Remove Phone Number",
+	"Action.Dialog.EditPhonePrimary": "Edit phone number",
+	"Action.Dialog.EditPhoneSecondary": "Remove phone number",
 	"Action.Dialog.RemovePhonePrimary": "Remove",
 	"Action.Dialog.RemovePhoneSecondary": "Cancel",
 	"Action.Done": "Done",
@@ -602,7 +602,7 @@ Roblox.Lang["Feature.VerificationUpsell"] = {
 	"Action.LogoutWithRisk": "Accept Risk of Losing Account and Log Out",
 	"Action.Ok": "Ok",
 	"Action.PrivacyPolicy": "Privacy Policy",
-	"Action.ResendCode": "Resend Code",
+	"Action.ResendCode": "Resend code",
 	"Action.ResendConfirmationEmail": "Resend email",
 	"Action.SendConfirmationEmail": "Send Confirmation Email",
 	"Action.Sent": "Sent",
@@ -675,7 +675,7 @@ Roblox.Lang["Feature.VerificationUpsell"] = {
 	"Heading.LetFriendsFindYou": "Let Your Friends Find You",
 	"Heading.PhoneIsVerified": "Your Phone Number Is Verified!",
 	"Heading.PleaseAddEmail": "Add Email",
-	"Heading.VerificationCode": "Verification Code",
+	"Heading.VerificationCode": "Verification code",
 	"Heading.VerificationRequired": "Verification Required",
 	"Heading.VerifyEmail": "Check Your Email",
 	"Heading.VerifyOnLogout": "Don't Get Locked Out!",
@@ -700,7 +700,7 @@ Roblox.Lang["Feature.VerificationUpsell"] = {
 	"Label.RecoverIfPasswordLost":
 		"Recover your account in case you lose your password.",
 	"Label.SixDigitCode": "6-Digit Code",
-	"Label.VerifyPhoneNumber": "Verify Phone Number",
+	"Label.VerifyPhoneNumber": "Verify phone number",
 	"Label.Yes": "Yes",
 	"Message.Confirmation":
 		"We'll text your verification code to {phoneNumber}. SMS fees may apply.",

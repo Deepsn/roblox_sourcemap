@@ -1,4 +1,4 @@
-import { TranslationConfig } from "react-utilities";
+import type { TranslationConfig } from "react-utilities";
 
 export const experienceSubscriptionTranslationConfig: TranslationConfig = {
 	common: [

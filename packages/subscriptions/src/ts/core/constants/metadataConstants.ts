@@ -4,7 +4,6 @@ export type TGameMetadata = {
 	rootPlaceId?: string;
 	placeName?: string;
 	privateServerLimit?: string;
-	privateServerPrice?: string;
 	privateServerLinkCode?: string;
 	universeId?: string;
 	gameInstanceId?: string;

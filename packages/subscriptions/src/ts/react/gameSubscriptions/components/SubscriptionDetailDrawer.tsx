@@ -163,7 +163,7 @@ const SubscriptionDetailDrawer = ({
 							text={translate(FeatureSubscriptions.ActionShare)}
 							variant="Standard"
 							isChecked={false}
-							leading="icon-regular-arrow-thick-to-right"
+							leadingIconName="icon-regular-arrow-thick-to-right"
 							onCheckedChange={handleShare}
 						/>
 						<Chip
@@ -171,7 +171,7 @@ const SubscriptionDetailDrawer = ({
 							text={translate(FeatureSubscriptions.ActionReport)}
 							variant="Standard"
 							isChecked={false}
-							leading="icon-regular-flag"
+							leadingIconName="icon-regular-flag"
 							onCheckedChange={onReport}
 						/>
 					</div>

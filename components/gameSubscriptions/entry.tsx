@@ -15,6 +15,11 @@ import SingleButtonModalProvider from "@rbx/subscriptions/ts/react/shared/provid
 import GameSubscriptionsProvider from "@rbx/subscriptions/ts/react/gameSubscriptions/providers/GameSubscriptionsProvider";
 
 ready(() => {
+	// The V2 store (GameStoreV2 bundle) renders subscriptions itself, so don't mount a second copy.
+	if (document.getElementById("game-store-v2-container")) {
+		return;
+	}
+
 	// We only want to render subscriptions to authenticated users.
 	if (getSubscriptionContainer() && authenticatedUser.isAuthenticated) {
 		render(

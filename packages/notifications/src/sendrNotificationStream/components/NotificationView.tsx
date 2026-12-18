@@ -15,14 +15,14 @@ export const NotificationView = (
 	const useFoundationTemplate = useContext(SendrTemplateContext);
 
 	const { LegacyNotificationTemplate } = getNotificationStreamHost();
-	let currentTemplate;
+	let CurrentTemplate;
 	if (useFoundationTemplate || !LegacyNotificationTemplate) {
-		currentTemplate = FoundationNotificationTemplate;
+		CurrentTemplate = FoundationNotificationTemplate;
 	} else {
 		switch (notificationProps.currentState.layoutKey) {
 			case NotificationLayoutType.Default:
 			default:
-				currentTemplate = LegacyNotificationTemplate;
+				CurrentTemplate = LegacyNotificationTemplate;
 				break;
 		}
 	}
@@ -30,7 +30,9 @@ export const NotificationView = (
 	const handleActions = notificationProps.isReadOnly
 		? undefined
 		: notificationProps.handleActions;
-	return currentTemplate({ ...notificationProps, handleActions });
+	return (
+		<CurrentTemplate {...notificationProps} handleActions={handleActions} />
+	);
 };
 
 export default NotificationView;

@@ -42,7 +42,7 @@ import {
 	interactable,
 	navItemClasses,
 } from "./navItemStyles";
-import plusDays from "../images/plus_days.webp";
+import giftsplosion from "../images/giftsplosion.webp";
 
 const useNotPlusSubscriber = () => false;
 const useDisplayName = (user: AuthenticatedUser) => user.displayName ?? "";
@@ -431,17 +431,16 @@ const BlackbirdNavItem = ({ currentPath }: { currentPath: string }) => {
 };
 
 export const EventNavItem = () => {
-	const event = eventData();
-	if (!event?.purple) {
+	const { purple: url } = eventData() ?? {};
+	if (!url) {
 		return null;
 	}
-	const url = event.purple;
 	return (
 		<li key={url}>
 			<a href={url} className="flex">
 				<img
-					src={assetUrl(plusDays)}
-					alt="Check out Plus Days"
+					src={assetUrl(giftsplosion)}
+					alt="Giftsplosion"
 					className="width-full radius-medium"
 				/>
 			</a>

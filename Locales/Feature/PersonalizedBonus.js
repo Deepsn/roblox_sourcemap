@@ -49,6 +49,10 @@ Roblox.LangDynamic["Feature.PersonalizedBonus"] = {
 	"Description.BonusRobuxIncluded":
 		"Your purchase includes {amount} bonus Robux.",
 	"Label.BonusRobuxTag": "{amount} bonus",
+	"Message.OfferDiscountDescriptionWithoutCap": "Save on any item.",
+	"Label.OfferDiscountTitle": "Get {discountPercentage}% off 1 item",
+	"Message.OfferDiscountDescription":
+		"Save up to {maxDiscountRobux} Robux on any item.",
 };
 window.Roblox &&
 	window.Roblox.BundleDetector &&
