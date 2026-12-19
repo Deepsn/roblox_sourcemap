@@ -43,6 +43,7 @@ import OverflowMenu from "../components/OverflowMenu";
 type TPlayButtonProps = {
 	attributionId: string;
 	overflowMenuContainerPortal: HTMLElement | null;
+	hasShownCompleteIarcRating?: boolean;
 };
 
 const renderInstallInstructions = (
@@ -54,6 +55,7 @@ const renderInstallInstructions = (
 function PlayButtonContents({
 	attributionId,
 	overflowMenuContainerPortal,
+	hasShownCompleteIarcRating,
 }: TPlayButtonProps): JSX.Element {
 	const { translate } = useTranslation();
 	const {
@@ -286,6 +288,7 @@ function PlayButtonContents({
 								overflowMenuContainerPortal,
 							)
 				}
+				hasShownCompleteIarcRating={hasShownCompleteIarcRating}
 			/>
 			<ContextualMessage
 				playabilityStatus={playabilityStatus}

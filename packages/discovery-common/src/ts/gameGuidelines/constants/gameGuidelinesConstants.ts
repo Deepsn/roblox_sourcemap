@@ -6,5 +6,4 @@ export default {
 	AgeGuidelinesUnavailableKey: "Label.Unavailable",
 	AgeGuidelinesWithWarningKey:
 		"Label.ContainsStrongLanguageWarningWithGuideline",
-	IgrsImageAltTextKey: "Label.IgrsImageAltText", // Feature.GameDetails
 };

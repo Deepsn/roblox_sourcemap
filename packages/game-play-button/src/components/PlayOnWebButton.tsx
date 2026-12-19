@@ -42,6 +42,10 @@ const PlayOnWebButton = ({
 	const tExperienceDetails = useTranslations("Feature.ExperienceDetails");
 	const [button, setButton] = useState<HTMLButtonElement | null>(null);
 	const isButtonRendered = Boolean(wasmJoinId);
+	const source =
+		playOnWebVariant === PlayOnWebVariant.OneButton
+			? "playOnWebOneButton"
+			: "playOnWebTwoButton";
 
 	const { playOnWeb, playableUxTreatmentModal, reportImpression } =
 		usePlayOnWeb(
@@ -53,7 +57,7 @@ const PlayOnWebButton = ({
 				gameInstanceId,
 				eventProperties,
 				wasmJoinId,
-				source: "playOnWebButton",
+				source,
 				showedMaturityRating: hasShownCompleteIarcRating,
 			},
 			pageContext,

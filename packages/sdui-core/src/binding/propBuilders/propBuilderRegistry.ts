@@ -1,7 +1,9 @@
 import type { DescEnum } from "@bufbuild/protobuf";
 import type { Parser, PropBuilder, PropDescriptorName } from "../../types";
 import {
+	AspectTypeSchema,
 	AutomaticSizeSchema,
+	DominantAxisSchema,
 	ScaleBasisSchema,
 	ScaleTypeSchema,
 	TextTruncateSchema,
@@ -15,8 +17,10 @@ import { buildStringProp } from "./buildStringProp";
 import { buildNestedComponentProp } from "./buildNestedComponentProp";
 import { buildFoundationIconConfigProp } from "./buildFoundationIconConfigProp";
 import {
+	parseAspectTypeProp,
 	parseAutomaticSizeProp,
 	parseColorString,
+	parseDominantAxisProp,
 	parseGradientProp,
 	parseIconProp,
 	parseScaleBasisProp,
@@ -119,6 +123,8 @@ const PROP_BUILDERS: Partial<Record<PropDescriptorName, PropBuilder>> = {
 	),
 	ScaleTypeProp: withEnumParser(ScaleTypeSchema, parseScaleTypeProp),
 	ScaleBasisProp: withEnumParser(ScaleBasisSchema, parseScaleBasisProp),
+	DominantAxisProp: withEnumParser(DominantAxisSchema, parseDominantAxisProp),
+	AspectTypeProp: withEnumParser(AspectTypeSchema, parseAspectTypeProp),
 	MenuItemProp: buildStructuredProp,
 	MenuItem: buildStructuredProp,
 	FeedbackBannerActionProp: buildStructuredProp,
@@ -129,6 +135,8 @@ const PROP_BUILDERS: Partial<Record<PropDescriptorName, PropBuilder>> = {
 	ArrayOfSystemBannerActionsProp: buildRepeatedProp,
 	GenericShareLinkData: buildStructuredProp,
 	ArrayOfMenuItemProp: buildRepeatedProp,
+	AspectRatioProp: buildStructuredProp,
+	AspectRatioConfig: buildStructuredProp,
 };
 
 export function getPropBuilder(
