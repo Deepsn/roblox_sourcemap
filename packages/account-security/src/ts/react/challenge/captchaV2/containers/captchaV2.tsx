@@ -6,16 +6,13 @@ import {
 	DialogTitle,
 	ProgressCircle,
 } from "@rbx/foundation-ui";
-import { getItem, setItem } from "@rbx/core-lib/local-storage";
 import { HttpStatus } from "../../../../common/request/requestConfig";
 import { CaptchaV2BlockResponse } from "../../../../common/request/types/captchaV2";
-import {
-	CHALLENGE_ID_STORAGE_KEY,
-	PX_CAPTCHA_CONTAINER_ID,
-} from "../app.config";
+import { PX_CAPTCHA_CONTAINER_ID } from "../app.config";
 import useCaptchaV2Context from "../hooks/useCaptchaV2Context";
 import { ErrorCode } from "../interface";
 import { CaptchaV2ActionType } from "../store/action";
+import { markChallengeInitialized } from "./initializedChallenges";
 import {
 	clearCaptchaSuccessCallback,
 	setCaptchaSuccessCallback,
@@ -203,11 +200,9 @@ const CaptchaV2: FC = () => {
 
 	// Inject the sensor, then verify once it is ready. Runs once per challenge.
 	useEffect(() => {
-		const currentChallengeId = getItem(CHALLENGE_ID_STORAGE_KEY);
-		if (challengeId === currentChallengeId) {
+		if (!markChallengeInitialized(challengeId)) {
 			return undefined;
 		}
-		setItem(CHALLENGE_ID_STORAGE_KEY, challengeId);
 
 		// Fresh challenge id: reset the terminal guard in case this component
 		// instance is reused across challenge ids.

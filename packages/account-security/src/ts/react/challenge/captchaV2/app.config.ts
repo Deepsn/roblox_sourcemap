@@ -87,12 +87,3 @@ export const SENSOR_POLL_INTERVAL = 50;
 // Maximum delay (ms) to wait for the sensor to become ready before issuing the
 // verification call anyway. Acts as a fallback so the flow never hangs.
 export const SENSOR_LOAD_DELAY = 2000;
-
-// Local storage key for init guard.
-export const CHALLENGE_ID_STORAGE_KEY = "CaptchaV2ChallengeId";
-
-declare module "@rbx/core-lib/local-storage" {
-	interface LocalStorageRegistry {
-		CaptchaV2ChallengeId: string;
-	}
-}
